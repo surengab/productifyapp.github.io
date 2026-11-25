@@ -12,7 +12,7 @@ appstore_id: "1389900237"
 # then copy the number after pt=). When set, _includes/scripts.html adds
 # pt/ct campaign parameters to every download link so App Store Connect can
 # attribute installs to the page and button. Empty = plain links.
-appstore_pt: ""
+appstore_pt: "119082781"
 default_image: /og-image.jpg
 ga_id: G-M3DE9J4KYW
 # Meta Business domain verification. Checked against the homepage <head>;
