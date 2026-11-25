@@ -51,6 +51,8 @@ tools_teaser:
   heading: 인쇄해서 쓰는 해빗 트래커 양식
   lead: 30일 트래커, 이어 인 픽셀(Year in Pixels), 월간·주간 해빗 트래커 PDF와 연속 기록 계산기. 모두 무료이며 이메일도 필요 없습니다.
   cta: 무료 도구 모두 보기
+  printable_2027: "2027 해빗 트래커 양식"
+  pixels_2027: "Year in Pixels 2027 양식"
 footer:
   blog: 블로그 (한국어)
   download: Productify 다운로드

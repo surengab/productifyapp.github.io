@@ -80,6 +80,9 @@
         <h2 id="tools-teaser-heading">{{ i18n.tools_teaser.heading }}</h2>
         <p class="lead" style="margin: 12px auto 24px;">{{ i18n.tools_teaser.lead }}</p>
         <a href="{{ i18n.tools_url }}" class="btn btn-secondary">{{ i18n.tools_teaser.cta }} →</a>
+        {%- if i18n.tools_teaser.printable_2027 %}
+        <p style="margin-top: 16px;"><a href="{{ i18n.tools_url }}habit-tracker-printable/">{{ i18n.tools_teaser.printable_2027 }}</a> · <a href="{{ i18n.tools_url }}year-in-pixels/">{{ i18n.tools_teaser.pixels_2027 }}</a></p>
+        {%- endif %}
     </div>
 </section>
 
