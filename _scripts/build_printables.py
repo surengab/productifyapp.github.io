@@ -16,6 +16,9 @@ from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4, letter, landscape
 from reportlab.pdfgen import canvas
 from pypdf import PdfReader
+from reportlab.graphics import renderPDF
+from reportlab.graphics.barcode.qr import QrCodeWidget
+from reportlab.graphics.shapes import Drawing
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / 'assets' / 'printables'
@@ -54,16 +57,36 @@ WEEKEND = colors.HexColor('#F7F8FB')
 WEEKEND_HEAD = colors.HexColor('#E3E7F0')
 
 
+# Bottom-right QR to the App Store, tagged per sheet and language (App Store Connect campaigns).
+QR = 50
+APP_CT = {'habit-tracker-printable': 'printable', '30-day-habit-tracker': '30day', 'year-in-pixels': 'pixels'}
+
+
+def app_qr(c, width, path, size_label, line):
+    parts = path.strip('/').split('/')
+    ct = 'pdf-' + APP_CT[parts[-1]] + ('' if parts[0] == 'guides' else '-' + parts[0])
+    qr = QrCodeWidget(f'https://apps.apple.com/app/id1389900237?pt=119082781&ct={ct}&mt=8', barBorder=2)
+    x0, y0, x1, y1 = qr.getBounds()
+    d = Drawing(QR, QR, transform=[QR / (x1 - x0), 0, 0, QR / (y1 - y0), 0, 0])
+    d.add(qr)
+    x = width - 36 - QR
+    renderPDF.draw(d, c, x, 14)
+    c.setFillColor(INK)
+    c.setFont(FONTS['bold'], 8)
+    c.drawRightString(x - 6, 40, line)
+    c.setFillColor(MUTED)
+    c.setFont(FONTS['regular'], 8)
+    c.drawRightString(x - 6, 27, size_label)
+
+
 def header(c, width, height, title, subtitle, size_label, path=PRINTABLE_PATH):
     text(c, 36, height - 35, 'PRODUCTIFY  /  MAKE ROOM FOR ONE HABIT', 9, True, BLUE)
     text(c, 36, height - 72, title, 29, True)
     text(c, 36, height - 94, subtitle, 10, color=MUTED)
-    text(c, width - 100, 27, size_label, 8, color=MUTED)
+    app_qr(c, width, path, size_label, 'Scan to track it in the free Productify app')
     label = 'productifyapp.org' + path
     text(c, 36, 27, label, 8, color=MUTED)
     link_width = c.stringWidth(label, FONTS['regular'], 8)
-    if path == PRINTABLE_PATH:
-        link_width = 214  # the original hit area; keeps the first six PDFs byte-identical
     c.linkURL('https://productifyapp.org' + path, (36, 23, 36 + link_width, 37), relative=0)
 
 
@@ -297,7 +320,7 @@ def year_in_pixels(c, width, height, size_label, year=None):
     else:
         text(c, 36, ly - 52, 'Habit example: done, partly done, rest day, missed, not planned. A dot marks 29 February for leap years.', 8, color=MUTED)
     text(c, 36, ly - 76, 'WHAT DID THE YEAR SHOW YOU?', 8, True)
-    rule(c, 190, ly - 79, width - 226)
+    rule(c, 190, ly - 79, width - 238 - QR)
 
 
 def monthly_dated(c, width, height, size_label, year, month, start):

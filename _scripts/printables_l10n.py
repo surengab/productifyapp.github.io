@@ -29,6 +29,7 @@ ORIGIN = 'https://productifyapp.org'
 
 L = {
     'de': dict(
+        app='Scannen und in der kostenlosen Productify-App tracken',
         sizes=[('a4', A4)], week_starts=['monday'],
         brand='PRODUCTIFY  /  PLATZ FÜR EINE GEWOHNHEIT',
         landscape='Querformat', portrait='Hochformat', key='LEGENDE',
@@ -68,6 +69,7 @@ L = {
                     review='WAS HAT DIR DAS JAHR GEZEIGT?'),
     ),
     'fr': dict(
+        app='Scannez pour suivre dans l’app gratuite Productify',
         sizes=[('a4', A4), ('letter', letter)], week_starts=['monday'],
         brand='PRODUCTIFY  /  DE LA PLACE POUR UNE HABITUDE',
         landscape='paysage', portrait='portrait', key='LÉGENDE',
@@ -107,6 +109,7 @@ L = {
                     review='QU’A MONTRÉ CETTE ANNÉE ?'),
     ),
     'ja': dict(
+        app='スキャンして無料アプリ Productify で記録',
         sizes=[('a4', A4)], week_starts=['monday', 'sunday'], cjk='JP',
         brand='PRODUCTIFY  /  ひとつの習慣のために',
         landscape='横向き', portrait='縦向き', key='凡例',
@@ -146,6 +149,7 @@ L = {
                     review='この1年でわかったこと'),
     ),
     'ko': dict(
+        app='스캔해서 무료 Productify 앱으로 기록하기',
         sizes=[('a4', A4)], week_starts=['monday', 'sunday'], cjk='KR',
         brand='PRODUCTIFY  /  습관 하나를 위한 자리',
         landscape='가로', portrait='세로', key='범례',
@@ -330,7 +334,7 @@ def header(c, width, height, t, title, subtitle, size_label, path):
     fit(c, 36, height - 72, title, 29, True, max_width=width - 72, min_size=18)
     fit(c, 36, height - 94, subtitle, 10, color=MUTED, max_width=width - 72)
     label = 'productifyapp.org' + path
-    bp.text(c, width - 36 - c.stringWidth(size_label, bp.FONTS['regular'], 8), 27, size_label, 8, color=MUTED)
+    bp.app_qr(c, width, path, size_label, t['app'])
     bp.text(c, 36, 27, label, 8, color=MUTED)
     c.linkURL(ORIGIN + path, (36, 23, 36 + c.stringWidth(label, bp.FONTS['regular'], 8), 37), relative=0)
 
@@ -493,7 +497,7 @@ def pixels(c, width, height, t, size_label, path):
         c.rect(x, ly - 30, 16, 16, stroke=1, fill=0)
         bp.rule(c, x + 22, ly - 28, swatch_w - 34)
     fit(c, 36, ly - 52, p['habit'], 8, color=MUTED, max_width=width - 72)
-    label_rule(c, 36, ly - 76, p['review'], width - 36)
+    label_rule(c, 36, ly - 76, p['review'], width - 48 - bp.QR)
 
 
 # --- build -------------------------------------------------------------------
@@ -647,7 +651,7 @@ def pixels_dated(c, width, height, t, size_label, path, year):
         c.rect(x, ly - 30, 16, 16, stroke=1, fill=0)
         bp.rule(c, x + 22, ly - 28, swatch_w - 34)
     fit(c, 36, ly - 52, d['pixels_habit'], 8, color=MUTED, max_width=width - 72)
-    label_rule(c, 36, ly - 76, p['review'], width - 36)
+    label_rule(c, 36, ly - 76, p['review'], width - 48 - bp.QR)
 
 
 def build_dated_localized(year=None, codes=None):
