@@ -47,6 +47,7 @@ def rule(c, x, y, width):
 PRINTABLE_PATH = '/guides/habit-tracker-printable/'
 THIRTY_DAY_PATH = '/guides/30-day-habit-tracker/'
 PIXELS_PATH = '/guides/year-in-pixels/'
+DRY_PATH = '/guides/dry-january-tracker/'
 MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC']
 MONTH_LENGTHS = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
 DATED_YEAR = 2027
@@ -59,7 +60,8 @@ WEEKEND_HEAD = colors.HexColor('#E3E7F0')
 
 # Bottom-right QR to the App Store, tagged per sheet and language (App Store Connect campaigns).
 QR = 68  # about 2.4 cm, so it scans from a home print
-APP_CT = {'habit-tracker-printable': 'printable', '30-day-habit-tracker': '30day', 'year-in-pixels': 'pixels'}
+APP_CT = {'habit-tracker-printable': 'printable', '30-day-habit-tracker': '30day', 'year-in-pixels': 'pixels',
+          'dry-january-tracker': 'dryjan'}
 
 
 def app_qr(c, width, path, size_label, line):
@@ -211,6 +213,58 @@ def thirty_day_single(c, width, height, size_label):
     text(c, 220, bottom - 70, 'WHAT MADE IT EASIER?', 8, True)
     rule(c, 340, bottom - 73, width - 376)
     text(c, 36, bottom - 100, 'WHAT I WILL KEEP OR CHANGE AFTER DAY 30', 8, True)
+    rule(c, 36, bottom - 124, width - 72)
+
+
+def dry_month(c, width, height, size_label):
+    """Dry January: 31 alcohol-free days in weekly rows, with a weekly check-in and money saved."""
+    header(c, width, height, 'Dry January tracker', 'Thirty-one alcohol-free days. Tick each one and check in at the end of every week.',
+           size_label + ' / portrait', DRY_PATH)
+    fields = [('MY REASON', height - 132), ("WHAT I'LL DRINK INSTEAD", height - 158), ("WHO I'VE TOLD", height - 184)]
+    for label, y in fields:
+        text(c, 36, y, label, 8, True, MUTED)
+        rule(c, 160, y - 3, width - 196)
+    text(c, 36, height - 210, 'MY RULES', 8, True, MUTED)
+    rule(c, 160, height - 213, width - 196)
+
+    left, top = 36, height - 236
+    label_w, review_w = 58, 92
+    cell = (width - 72 - label_w - review_w) / 7
+    row_h = min(cell, 66)
+    c.setFillColor(PALE)
+    c.rect(left, top - 22, width - 72, 22, stroke=0, fill=1)
+    text(c, left + 8, top - 15, 'WEEK', 8, True)
+    text(c, left + label_w + cell * 7 + 8, top - 15, 'CHECK-IN', 8, True)
+    prompts = ['What was hardest?', 'What helped?', 'Sleep and energy?', 'What will I keep?', 'Day 31 review:']
+    y = top - 22
+    c.setLineWidth(0.5)
+    for week in range(5):
+        c.setStrokeColor(LINE)
+        c.rect(left, y - row_h, width - 72, row_h, stroke=1, fill=0)
+        text(c, left + 8, y - row_h / 2 - 3, f'Week {week + 1}', 9, True)
+        for i in range(7):
+            x = left + label_w + cell * i
+            c.line(x, y - row_h, x, y)
+            day = week * 7 + i + 1
+            if day <= 31:
+                text(c, x + 5, y - 12, str(day), 8, True, MUTED)
+            else:
+                c.setFillColor(PALE)
+                c.rect(x + 0.5, y - row_h + 0.5, cell - 1, row_h - 1, stroke=0, fill=1)
+        c.line(left + label_w + cell * 7, y - row_h, left + label_w + cell * 7, y)
+        c.setFillColor(MUTED)
+        c.setFont(FONTS['regular'], 7)
+        c.drawString(left + label_w + cell * 7 + 6, y - 12, prompts[week])
+        y -= row_h
+    bottom = y
+    text(c, 36, bottom - 22, 'KEY  Tick = alcohol-free day    Circle = a slip (note what happened)    Blank = not logged', 9, color=MUTED)
+    text(c, 36, bottom - 38, 'A slip is information, not a restart. Note the trigger and carry on the next day.', 9, color=MUTED)
+    text(c, 36, bottom - 70, 'ALCOHOL-FREE DAYS', 8, True)
+    rule(c, 136, bottom - 73, 40)
+    text(c, 182, bottom - 70, '/ 31', 9, color=MUTED)
+    text(c, 240, bottom - 70, 'MONEY SAVED', 8, True)
+    rule(c, 312, bottom - 73, width - 348)
+    text(c, 36, bottom - 100, 'WHAT I WILL KEEP AFTER JANUARY', 8, True)
     rule(c, 36, bottom - 124, width - 72)
 
 
@@ -494,6 +548,16 @@ def build():
             assert '31' not in content.splitlines()
             generated.append(path.name)
 
+        path = OUTPUT / f'dry-january-tracker-{size_name}.pdf'
+        c = new_canvas(path, size, f'Productify Dry January tracker - {size_name.upper()}',
+                       'Free printable 31-day alcohol-free tracker for personal use')
+        dry_month(c, *size, size_name.upper())
+        c.showPage()
+        c.save()
+        content = check(path, size, DRY_PATH, ['Dry January tracker', 'MONEY SAVED'])
+        assert all(str(day) in content.splitlines() for day in range(1, 32))
+        generated.append(path.name)
+
         path = OUTPUT / f'year-in-pixels-{size_name}.pdf'
         c = new_canvas(path, size, f'Productify year in pixels - {size_name.upper()}',
                        'Free printable year in pixels tracker for personal use')
@@ -505,7 +569,7 @@ def build():
         assert positions == sorted(positions)
         generated.append(path.name)
 
-    assert len(generated) == 12
+    assert len(generated) == 14
     print(f'Built and checked {len(generated)} one-page PDFs:', ', '.join(generated))
 
     build_dated()
