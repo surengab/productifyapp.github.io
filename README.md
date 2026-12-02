@@ -103,8 +103,9 @@ Requires Ruby 3.x (CI pins 3.3).
 
 Primary download controls use `data-cta` to identify their placement. iOS users
 go directly to the App Store; other devices go to `/download/`, which offers a
-static QR code. Regenerate `assets/productify-app-store-qr.svg` if the app's
-App Store URL changes. The QR has no external service dependency.
+static QR code. The QR codes in `assets/qr/` are tagged per placement
+(`ct=web-qr-<name>`) so desktop scans show in App Store Connect > Campaigns;
+regenerate them with `python3 _scripts/build_qr.py`. The QR has no external service dependency.
 
 The iPhone download popup (`_includes/download-popup.html`) opens after 30 s of
 reading and a third of the page, at most once a week. A page can change that in

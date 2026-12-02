@@ -17,7 +17,8 @@ printable_next from _data/i18n/<lang>.yml and their own storefront link.
         <a href="{{ i18n.appstore_url }}" class="download-button" data-cta="printable-next" data-direct>{{ i18n.ui.cta_button }} <span aria-hidden="true">→</span></a>
         <span class="download-note">{{ i18n.ui.cta_note }}</span>
     </div>
-    {% include qr-handoff.html title=pn.qr_title text=pn.qr_text %}
+    {%- assign pn_qr = "printable-" | append: page.lang %}
+    {% include qr-handoff.html title=pn.qr_title text=pn.qr_text qr=pn_qr %}
 </aside>
 </template>
 {%- else -%}
@@ -31,7 +32,7 @@ printable_next from _data/i18n/<lang>.yml and their own storefront link.
         <a href="{{ site.appstore_url }}" class="download-button" data-cta="printable-next">Get Productify free <span aria-hidden="true">→</span></a>
         <span class="download-note">For iPhone · 5 habits free · No account</span>
     </div>
-    {% include qr-handoff.html %}
+    {% include qr-handoff.html qr="printable" %}
 </aside>
 </template>
 {%- endif -%}

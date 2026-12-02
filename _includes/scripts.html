@@ -291,6 +291,14 @@
                 if (typeof window.gtag === 'function') {
                     gtag('event', 'printable_next_view', { page_path: location.pathname });
                 }
+                // The PDF opened in a new tab; when the reader comes back, bring
+                // the offer into view if it sits below (or above) the screen.
+                document.addEventListener('visibilitychange', function back() {
+                    if (document.visibilityState !== 'visible') return;
+                    document.removeEventListener('visibilitychange', back);
+                    var r = printableNext.getBoundingClientRect();
+                    if (r.top > innerHeight || r.bottom < 0) printableNext.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                });
             });
         }
 
