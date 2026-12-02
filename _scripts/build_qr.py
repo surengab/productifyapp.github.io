@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'assets' / 'qr'
 PT = '119082781'
 LANGS = ['de', 'fr', 'ja', 'ko']
-NAMES = ['download', 'inline', 'banner', 'printable'] + \
+NAMES = ['download', 'inline', 'banner', 'printable', 'areas-tool'] + \
         [f'{kind}-{lang}' for kind in ('download', 'landing', 'printable') for lang in LANGS]
 
 

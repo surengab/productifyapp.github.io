@@ -131,6 +131,18 @@ extra_css: |-
   .score-table th { text-align: left; padding: 10px 14px; background: var(--bg-alt); font-weight: 600; color: var(--ink-muted); font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; }
   .score-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); color: var(--ink-2); }
   .score-table tr:last-child td { border-bottom: none; }
+  .life-score { border: 1px solid var(--border); border-radius: 14px; padding: 20px 22px; margin: 24px 0; background: var(--surface); box-shadow: var(--shadow-xs); }
+  .life-score__intro { margin: 0 0 4px; font-size: .95rem; color: var(--ink-2); }
+  .life-score .score-table { margin: 12px 0 0; }
+  .score-input { display: flex; align-items: center; gap: 10px; }
+  .score-input input { width: 100%; max-width: 160px; accent-color: var(--blue); }
+  .score-input output { min-width: 1.5em; font-weight: 700; color: var(--ink); text-align: right; }
+  .score-table tr.is-lowest td { background: var(--blue-dim); }
+  .score-table tr.is-lowest td:first-child { font-weight: 700; color: var(--blue); }
+  .life-score__result { margin-top: 18px; padding: 18px 20px; border-radius: 12px; background: var(--bg-alt); border-left: 3px solid var(--blue); }
+  .life-score__result p { margin: 0 0 8px; color: var(--ink-2); }
+  .life-score__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 14px 0 12px; }
+  @media (max-width: 600px) { .life-score { padding: 16px 12px; } .life-score .score-table td, .life-score .score-table th { padding: 8px 6px; } .score-input { gap: 6px; } .score-input input { max-width: 90px; } }
 ---
 
 <h2 id="what-are-areas">What are the areas of life?</h2>
@@ -150,6 +162,8 @@ extra_css: |-
     <p><strong>Focus rule:</strong> Do not try to improve all eight areas at once. Pick one or two areas to actively work on. The others will get maintenance attention. Choosing everything means changing nothing.</p>
 </div>
 
+<div class="life-score" id="life-score">
+<p class="life-score__intro"><strong>Score yourself now.</strong> Move each slider to how satisfied you are today (1 = very unhappy, 10 = great). Your lowest area and the habit to start appear below.</p>
 <table class="score-table" aria-label="Quick self-assessment across life areas">
     <thead>
         <tr>
@@ -159,16 +173,57 @@ extra_css: |-
         </tr>
     </thead>
     <tbody>
-        <tr><td>Health &amp; fitness</td><td></td><td>Daily movement or exercise</td></tr>
-        <tr><td>Relationships</td><td></td><td>Weekly quality time with close people</td></tr>
-        <tr><td>Career &amp; work</td><td></td><td>Deep work block each morning</td></tr>
-        <tr><td>Finances</td><td></td><td>Weekly spending review</td></tr>
-        <tr><td>Personal growth</td><td></td><td>Daily reading or learning</td></tr>
-        <tr><td>Creativity &amp; hobbies</td><td></td><td>Weekly session on a creative interest</td></tr>
-        <tr><td>Environment &amp; home</td><td></td><td>Daily 10-minute tidy</td></tr>
-        <tr><td>Mental wellbeing</td><td></td><td>Daily meditation, journaling, or walk</td></tr>
+        <tr data-area="health" data-habit="Daily movement or exercise"><td>Health &amp; fitness</td><td><label class="score-input"><input type="range" min="1" max="10" value="5" aria-label="Health &amp; fitness score"><output>5</output></label></td><td>Daily movement or exercise</td></tr>
+        <tr data-area="relationships" data-habit="Weekly quality time with close people"><td>Relationships</td><td><label class="score-input"><input type="range" min="1" max="10" value="5" aria-label="Relationships score"><output>5</output></label></td><td>Weekly quality time with close people</td></tr>
+        <tr data-area="career" data-habit="Deep work block each morning"><td>Career &amp; work</td><td><label class="score-input"><input type="range" min="1" max="10" value="5" aria-label="Career &amp; work score"><output>5</output></label></td><td>Deep work block each morning</td></tr>
+        <tr data-area="finances" data-habit="Weekly spending review"><td>Finances</td><td><label class="score-input"><input type="range" min="1" max="10" value="5" aria-label="Finances score"><output>5</output></label></td><td>Weekly spending review</td></tr>
+        <tr data-area="growth" data-habit="Daily reading or learning"><td>Personal growth</td><td><label class="score-input"><input type="range" min="1" max="10" value="5" aria-label="Personal growth score"><output>5</output></label></td><td>Daily reading or learning</td></tr>
+        <tr data-area="creativity" data-habit="Weekly session on a creative interest"><td>Creativity &amp; hobbies</td><td><label class="score-input"><input type="range" min="1" max="10" value="5" aria-label="Creativity &amp; hobbies score"><output>5</output></label></td><td>Weekly session on a creative interest</td></tr>
+        <tr data-area="environment" data-habit="Daily 10-minute tidy"><td>Environment &amp; home</td><td><label class="score-input"><input type="range" min="1" max="10" value="5" aria-label="Environment &amp; home score"><output>5</output></label></td><td>Daily 10-minute tidy</td></tr>
+        <tr data-area="mental" data-habit="Daily meditation, journaling, or walk"><td>Mental wellbeing</td><td><label class="score-input"><input type="range" min="1" max="10" value="5" aria-label="Mental wellbeing score"><output>5</output></label></td><td>Daily meditation, journaling, or walk</td></tr>
     </tbody>
 </table>
+<div class="life-score__result" hidden aria-live="polite">
+    <p class="life-score__lowest">Your lowest area: <strong data-out="area"></strong> (<span data-out="score"></span>/10)</p>
+    <p class="life-score__habit">Start with one habit: <strong data-out="habit"></strong>. <a data-out="link" href="#">Ideas for this area ↓</a></p>
+    <div class="life-score__actions">
+        <a href="{{ site.appstore_url }}" class="download-button" data-cta="areas-tool">Track this habit in Productify <span aria-hidden="true">→</span></a>
+        <span class="download-note">For iPhone · 5 habits free · No account</span>
+    </div>
+    {% include qr-handoff.html qr="areas-tool" title="On a computer?" text="Scan with your iPhone camera to add this habit in Productify." %}
+</div>
+</div>
+<script>
+(function () {
+    var box = document.getElementById('life-score');
+    if (!box) return;
+    var rows = Array.prototype.slice.call(box.querySelectorAll('tr[data-area]'));
+    var result = box.querySelector('.life-score__result');
+    var used = false;
+    function update() {
+        var low = null;
+        rows.forEach(function (row) {
+            var input = row.querySelector('input');
+            row.querySelector('output').textContent = input.value;
+            if (!low || Number(input.value) < Number(low.querySelector('input').value)) low = row;
+        });
+        box.querySelector('[data-out="area"]').textContent = low.cells[0].textContent;
+        box.querySelector('[data-out="score"]').textContent = low.querySelector('input').value;
+        box.querySelector('[data-out="habit"]').textContent = low.getAttribute('data-habit');
+        box.querySelector('[data-out="link"]').href = '#' + low.getAttribute('data-area');
+        rows.forEach(function (row) { row.classList.toggle('is-lowest', row === low); });
+    }
+    box.addEventListener('input', function (e) {
+        if (!e.target.matches('input[type="range"]')) return;
+        update();
+        result.hidden = false;
+        if (!used && typeof window.gtag === 'function') {
+            used = true;
+            window.gtag('event', 'tool_use', { tool_name: 'areas_of_life_score', page_path: location.pathname });
+        }
+    });
+})();
+</script>
 
 <h2 id="health">1. Health and fitness</h2>
 <div class="life-area">
