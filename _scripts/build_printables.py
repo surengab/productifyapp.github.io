@@ -58,7 +58,7 @@ WEEKEND_HEAD = colors.HexColor('#E3E7F0')
 
 
 # Bottom-right QR to the App Store, tagged per sheet and language (App Store Connect campaigns).
-QR = 50
+QR = 68  # about 2.4 cm, so it scans from a home print
 APP_CT = {'habit-tracker-printable': 'printable', '30-day-habit-tracker': '30day', 'year-in-pixels': 'pixels'}
 
 
@@ -72,11 +72,12 @@ def app_qr(c, width, path, size_label, line):
     x = width - 36 - QR
     renderPDF.draw(d, c, x, 14)
     c.setFillColor(INK)
-    c.setFont(FONTS['bold'], 8)
-    c.drawRightString(x - 6, 40, line)
+    c.setFont(FONTS['bold'], 9)
+    c.drawRightString(x - 8, 27, line)  # same baseline as the site link on the left
+    # Paper size goes under the site link on the left, away from the app line.
     c.setFillColor(MUTED)
-    c.setFont(FONTS['regular'], 8)
-    c.drawRightString(x - 6, 27, size_label)
+    c.setFont(FONTS['regular'], 7)
+    c.drawString(36, 15, size_label)
 
 
 def header(c, width, height, title, subtitle, size_label, path=PRINTABLE_PATH):
