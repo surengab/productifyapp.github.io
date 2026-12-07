@@ -65,6 +65,10 @@ footer:
   tools: Kostenlose Vorlagen & Tools
 # Printable pages: panel shown after a PDF opens (_includes/printable-next.html)
 # and the desktop QR hint beside it (_includes/qr-handoff.html).
+# App offer before the PDF cards (_includes/app-alongside.html).
+app_alongside:
+  heading: "Lieber auf dem iPhone abhaken?"
+  text: "Productify erinnert dich zur gewählten Zeit, zählt deinen Streak und behält deinen Verlauf, auch nach einem verpassten Tag. Die PDFs unten bleiben trotzdem gratis."
 printable_next:
   heading: "Ausgedruckt? Führ deinen Streak auch auf dem iPhone weiter."
   text: "Productify erinnert dich zur richtigen Zeit, zählt deinen Streak und speichert deinen Verlauf, auch wenn das Blatt voll ist."

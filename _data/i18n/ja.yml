@@ -65,6 +65,10 @@ footer:
   tools: 無料テンプレート・ツール
 # Printable pages: panel shown after a PDF opens (_includes/printable-next.html)
 # and the desktop QR hint beside it (_includes/qr-handoff.html).
+# App offer before the PDF cards (_includes/app-alongside.html).
+app_alongside:
+  heading: "紙よりスマホで続けたい方へ"
+  text: "Productifyは決めた時間にリマインダーでお知らせし、連続記録を自動で数えます。できなかった日があっても記録は消えません。下のPDFはもちろん無料のままです。"
 printable_next:
   heading: "印刷したら、iPhoneでも続けてみませんか？"
   text: "Productifyはリマインダーでお知らせし、連続記録を自動で数え、記録をずっと残します。紙がいっぱいになっても続けられます。"

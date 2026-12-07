@@ -65,6 +65,10 @@ footer:
   tools: Outils et modèles gratuits
 # Printable pages: panel shown after a PDF opens (_includes/printable-next.html)
 # and the desktop QR hint beside it (_includes/qr-handoff.html).
+# App offer before the PDF cards (_includes/app-alongside.html).
+app_alongside:
+  heading: "Plutôt suivre vos habitudes sur iPhone ?"
+  text: "Productify vous rappelle vos habitudes à l’heure choisie, compte votre série et garde votre historique, même après un jour manqué. Les PDF ci-dessous restent gratuits."
 printable_next:
   heading: "Imprimé ? Gardez aussi votre série sur iPhone."
   text: "Productify vous rappelle vos habitudes au bon moment, compte votre série et garde votre historique, même quand la feuille est pleine."

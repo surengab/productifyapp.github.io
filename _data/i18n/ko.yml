@@ -65,6 +65,10 @@ footer:
   tools: 무료 양식 · 도구
 # Printable pages: panel shown after a PDF opens (_includes/printable-next.html)
 # and the desktop QR hint beside it (_includes/qr-handoff.html).
+# App offer before the PDF cards (_includes/app-alongside.html).
+app_alongside:
+  heading: "종이보다 아이폰이 편하다면"
+  text: "Productify가 정한 시간에 알려 주고 연속 기록을 자동으로 세며, 하루 놓쳐도 기록은 그대로 남아요. 아래 PDF는 계속 무료예요."
 printable_next:
   heading: "출력하셨나요? 아이폰에서도 이어 가 보세요."
   text: "Productify가 알림을 보내고, 연속 기록을 자동으로 세고, 기록을 계속 남겨 둡니다. 종이가 다 차도 이어 갈 수 있어요."
