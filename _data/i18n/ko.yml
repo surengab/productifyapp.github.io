@@ -23,6 +23,7 @@ ui:
     Pricing: 요금
   cta_button: Productify 무료로 다운로드
   cta_note: 습관 5개 무료 · 회원가입 불필요 · 아이폰·애플워치 지원
+  rating_note: "★ App Store 전 세계 평가 1,000개 이상"
   download_page_link: 다운로드 페이지 보기 →
   breadcrumb_home: 홈
   breadcrumb_tools: 무료 도구
@@ -67,10 +68,10 @@ footer:
 # and the desktop QR hint beside it (_includes/qr-handoff.html).
 # App offer before the PDF cards (_includes/app-alongside.html).
 app_alongside:
-  heading: "종이보다 아이폰이 편하다면"
-  text: "Productify가 정한 시간에 알려 주고 연속 기록을 자동으로 세며, 하루 놓쳐도 기록은 그대로 남아요. 아래 PDF는 계속 무료예요."
+  heading: "종이는 알려 주지 않아요. 아이폰은 알려 줘요."
+  text: "출력한 트래커는 그대로 쓰세요. Productify가 정한 시간에 알려 주니 오늘 칸이 비어 있을 일이 없어요. 아래 PDF는 계속 무료예요."
 printable_next:
-  heading: "출력하셨나요? 아이폰에서도 이어 가 보세요."
-  text: "Productify가 알림을 보내고, 연속 기록을 자동으로 세고, 기록을 계속 남겨 둡니다. 종이가 다 차도 이어 갈 수 있어요."
+  heading: "출력하셨나요? 기록할 시간에 알림을 받아 보세요."
+  text: "Productify가 정한 시간에 알려 줘서 오늘 칸을 잊지 않게 해 줘요. 종이는 그대로, 기억은 아이폰에 맡기세요."
   qr_title: "컴퓨터로 보고 계신가요?"
   qr_text: "아이폰 카메라로 코드를 스캔하면 App Store의 Productify 페이지가 열립니다."

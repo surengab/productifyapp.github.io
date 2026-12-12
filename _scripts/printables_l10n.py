@@ -29,7 +29,7 @@ ORIGIN = 'https://productifyapp.org'
 
 L = {
     'de': dict(
-        app='Scannen und in der kostenlosen Productify-App tracken',
+        app='Scannen: kostenlose Erinnerung zum Ausfüllen',
         sizes=[('a4', A4)], week_starts=['monday'],
         brand='PRODUCTIFY  /  PLATZ FÜR EINE GEWOHNHEIT',
         landscape='Querformat', portrait='Hochformat', key='LEGENDE',
@@ -69,7 +69,7 @@ L = {
                     review='WAS HAT DIR DAS JAHR GEZEIGT?'),
     ),
     'fr': dict(
-        app='Scannez pour suivre dans l’app gratuite Productify',
+        app='Scannez pour un rappel gratuit de la remplir',
         sizes=[('a4', A4), ('letter', letter)], week_starts=['monday'],
         brand='PRODUCTIFY  /  DE LA PLACE POUR UNE HABITUDE',
         landscape='paysage', portrait='portrait', key='LÉGENDE',
@@ -109,7 +109,7 @@ L = {
                     review='QU’A MONTRÉ CETTE ANNÉE ?'),
     ),
     'ja': dict(
-        app='スキャンして無料アプリ Productify で記録',
+        app='スキャンして、記入リマインダーを無料で設定',
         sizes=[('a4', A4)], week_starts=['monday', 'sunday'], cjk='JP',
         brand='PRODUCTIFY  /  ひとつの習慣のために',
         landscape='横向き', portrait='縦向き', key='凡例',
@@ -149,7 +149,7 @@ L = {
                     review='この1年でわかったこと'),
     ),
     'ko': dict(
-        app='스캔해서 무료 Productify 앱으로 기록하기',
+        app='스캔하고 기록 알림을 무료로 받기',
         sizes=[('a4', A4)], week_starts=['monday', 'sunday'], cjk='KR',
         brand='PRODUCTIFY  /  습관 하나를 위한 자리',
         landscape='가로', portrait='세로', key='범례',

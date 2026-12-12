@@ -23,6 +23,7 @@ ui:
     Pricing: Preise
   cta_button: Productify kostenlos laden
   cta_note: 5 Gewohnheiten gratis · Kein Konto nötig · Für iPhone und Apple Watch
+  rating_note: "★ 1.000+ Bewertungen weltweit im App Store"
   download_page_link: Zur Download-Seite →
   breadcrumb_home: Startseite
   breadcrumb_tools: Kostenlose Tools
@@ -67,10 +68,10 @@ footer:
 # and the desktop QR hint beside it (_includes/qr-handoff.html).
 # App offer before the PDF cards (_includes/app-alongside.html).
 app_alongside:
-  heading: "Lieber auf dem iPhone abhaken?"
-  text: "Productify erinnert dich zur gewählten Zeit, zählt deinen Streak und behält deinen Verlauf, auch nach einem verpassten Tag. Die PDFs unten bleiben trotzdem gratis."
+  heading: "Papier erinnert dich nicht. Dein iPhone schon."
+  text: "Behalte deinen ausgedruckten Tracker. Productify erinnert dich zur gewählten Zeit, damit das heutige Kästchen nicht leer bleibt. Die PDFs unten bleiben trotzdem gratis."
 printable_next:
-  heading: "Ausgedruckt? Führ deinen Streak auch auf dem iPhone weiter."
-  text: "Productify erinnert dich zur richtigen Zeit, zählt deinen Streak und speichert deinen Verlauf, auch wenn das Blatt voll ist."
+  heading: "Ausgedruckt? Lass dich ans Ausfüllen erinnern."
+  text: "Productify erinnert dich zur gewählten Zeit, damit das heutige Kästchen nicht leer bleibt. Das Blatt bleibt, dein iPhone übernimmt das Erinnern."
   qr_title: "Am Computer?"
   qr_text: "Scanne den Code mit der Kamera deines iPhones, um Productify im App Store zu öffnen."

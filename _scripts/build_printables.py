@@ -86,7 +86,7 @@ def header(c, width, height, title, subtitle, size_label, path=PRINTABLE_PATH):
     text(c, 36, height - 35, 'PRODUCTIFY  /  MAKE ROOM FOR ONE HABIT', 9, True, BLUE)
     text(c, 36, height - 72, title, 29, True)
     text(c, 36, height - 94, subtitle, 10, color=MUTED)
-    app_qr(c, width, path, size_label, 'Scan to track it in the free Productify app')
+    app_qr(c, width, path, size_label, 'Scan for a free daily reminder to fill this in')
     label = 'productifyapp.org' + path
     text(c, 36, 27, label, 8, color=MUTED)
     link_width = c.stringWidth(label, FONTS['regular'], 8)

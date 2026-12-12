@@ -23,6 +23,7 @@ ui:
     Pricing: 料金
   cta_button: Productifyを無料でダウンロード
   cta_note: 5つの習慣まで無料・アカウント登録不要・iPhone／Apple Watch対応
+  rating_note: "★ App Storeで世界1,000件以上の評価"
   download_page_link: ダウンロードページを見る →
   breadcrumb_home: ホーム
   breadcrumb_tools: 無料ツール
@@ -67,10 +68,10 @@ footer:
 # and the desktop QR hint beside it (_includes/qr-handoff.html).
 # App offer before the PDF cards (_includes/app-alongside.html).
 app_alongside:
-  heading: "紙よりスマホで続けたい方へ"
-  text: "Productifyは決めた時間にリマインダーでお知らせし、連続記録を自動で数えます。できなかった日があっても記録は消えません。下のPDFはもちろん無料のままです。"
+  heading: "紙だけだと、つい書き忘れてしまいませんか？"
+  text: "印刷したトラッカーはそのままでOK。Productifyが決めた時間にリマインダーでお知らせするので、今日のマスが空いたままになりません。下のPDFはもちろん無料のままです。"
 printable_next:
-  heading: "印刷したら、iPhoneでも続けてみませんか？"
-  text: "Productifyはリマインダーでお知らせし、連続記録を自動で数え、記録をずっと残します。紙がいっぱいになっても続けられます。"
+  heading: "印刷したら、記入のリマインダーも設定しませんか？"
+  text: "Productifyが決めた時間にお知らせするので、今日のマスを書き忘れません。紙はそのまま、思い出すのはiPhoneにおまかせください。"
   qr_title: "パソコンでご覧の方へ"
   qr_text: "iPhoneのカメラでこのコードを読み取ると、App StoreのProductifyページが開きます。"

@@ -107,6 +107,10 @@
         var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
                     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
         document.documentElement.classList.toggle('is-ios', isIOS);
+        // Android can't install the iPhone app: the printable app offer is
+        // hidden there (shared.css) and not revealed after a PDF opens.
+        var isAndroid = /Android/i.test(navigator.userAgent);
+        document.documentElement.classList.toggle('is-android', isAndroid);
 
         // Offer the sticky action on iOS after the hero, except beside another
         // download prompt. Storage denial must not break routing or analytics.
@@ -282,7 +286,7 @@
             nextTpl.parentNode.insertBefore(printableNext, nextTpl);
             document.addEventListener('click', function (e) {
                 var link = e.target.closest('a[data-printable]');
-                if (!link || !printableNext.hidden) return;
+                if (!link || !printableNext.hidden || isAndroid) return;
                 var host = link.closest('.printable-grid') ||
                            link.closest('.printable-card, .printable-feature, article') ||
                            link.parentElement;
