@@ -5,32 +5,32 @@
 # icon: an SF Symbols name the app can show (https://developer.apple.com/sf-symbols/).
 goals:
   - id: build-consistency
-    title: Build consistency
+    title: Stay Consistent
     description: Small daily actions that keep going on busy days.
     icon: repeat
     priority: 100
   - id: morning-routine
-    title: Develop a morning routine
+    title: Better Mornings
     description: Start the day with a few steady habits.
     icon: sunrise
     priority: 90
   - id: sleep-better
-    title: Sleep better
+    title: Sleep Better
     description: Wind down so tomorrow starts rested.
     icon: moon.zzz
     priority: 85
   - id: break-bad-habits
-    title: Break bad habits
+    title: Break Bad Habits
     description: Swap what holds you back for something better.
     icon: arrow.uturn.backward
     priority: 80
   - id: be-more-productive
-    title: Become more productive
+    title: Improve Focus
     description: Protect time for the work that matters.
     icon: bolt
     priority: 70
   - id: grow-personally
-    title: Grow personally
+    title: Personal Growth
     description: Balance the areas of life that matter to you.
     icon: leaf
     priority: 60

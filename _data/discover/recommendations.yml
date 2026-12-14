@@ -8,7 +8,7 @@ recommendations:
     target: 10
     unit: pages
     title: Read 10 Pages
-    description: A few pages a day adds up to several books a year.
+    description: Read a few pages before bed.
     goals: [grow-personally, build-consistency]
     difficulty: beginner
     article: how-to-start-a-daily-habit
@@ -18,7 +18,7 @@ recommendations:
     target: 2
     unit: liters
     title: Drink 2 Liters of Water
-    description: Keep a bottle in sight and sip through the day.
+    description: Keep a bottle in sight and sip all day.
     goals: [build-consistency]
     difficulty: beginner
     article: what-habits-to-track
@@ -28,7 +28,7 @@ recommendations:
     target: 6000
     unit: steps
     title: Walk 6,000 Steps
-    description: A walk at lunch or after dinner gets you most of the way.
+    description: Take a walk at lunch or after dinner.
     goals: [build-consistency]
     difficulty: beginner
     article: how-to-build-habits-that-stick
@@ -38,7 +38,7 @@ recommendations:
     target: 5
     unit: minutes
     title: Meditate for 5 Minutes
-    description: Five quiet minutes is enough to start.
+    description: Sit and breathe quietly after you wake up.
     goals: [morning-routine]
     difficulty: beginner
     article: morning-routine
@@ -48,7 +48,7 @@ recommendations:
     target: 10
     unit: minutes
     title: Stretch for 10 Minutes
-    description: Loosen up before the day pulls you in.
+    description: Stretch before you check your phone.
     goals: [morning-routine]
     difficulty: beginner
     article: morning-routine
@@ -56,7 +56,7 @@ recommendations:
   - id: plan-tomorrow
     habit: plan_the_day
     title: Plan Tomorrow Tonight
-    description: Write down the one thing tomorrow needs.
+    description: Write down tomorrow's top priority.
     goals: [sleep-better, be-more-productive]
     difficulty: beginner
     article: evening-routine
@@ -65,7 +65,7 @@ recommendations:
     habit: plan_the_week
     frequency: weekly
     title: Plan Your Week
-    description: Half an hour on Sunday makes the week easier.
+    description: Block 30 minutes on Sunday to plan.
     goals: [be-more-productive]
     difficulty: beginner
     article: how-many-goals-should-i-set
@@ -75,7 +75,7 @@ recommendations:
     target: 2
     unit: hours
     title: Cap Screen Time at 2 Hours
-    description: Set a limit and notice what you do instead.
+    description: Set a daily limit in Screen Time.
     goals: [break-bad-habits, sleep-better]
     difficulty: intermediate
     article: bad-habits-list
@@ -85,7 +85,7 @@ recommendations:
     target: 45
     unit: minutes
     title: Do 45 Minutes of Deep Work
-    description: One focused block before you open email.
+    description: Do one focused block before email.
     goals: [be-more-productive]
     difficulty: intermediate
     article: productivity-at-work
@@ -95,7 +95,7 @@ recommendations:
     target: 8
     unit: hours
     title: Sleep 8 Hours
-    description: Pick a bedtime and protect it.
+    description: Pick a bedtime and stick to it.
     goals: [sleep-better]
     difficulty: beginner
     article: evening-routine
@@ -105,7 +105,7 @@ recommendations:
     target: 20
     unit: minutes
     title: Learn for 20 Minutes
-    description: A course, a podcast or a chapter - a little every day.
+    description: Do one lesson of a course each day.
     goals: [grow-personally]
     difficulty: beginner
     article: areas-of-life
@@ -113,7 +113,7 @@ recommendations:
   - id: less-sugar
     habit: limit_sugar
     title: Cut Back on Sugar
-    description: Swap one sweet snack a day for fruit or nuts.
+    description: Swap one sweet snack for fruit or nuts.
     goals: [break-bad-habits]
     difficulty: beginner
     article: bad-habits-list
@@ -121,7 +121,7 @@ recommendations:
   - id: quality-time
     habit: spend_quality_time
     title: Spend Quality Time
-    description: Phone away, full attention, even for fifteen minutes.
+    description: Put your phone away and give full attention.
     goals: [grow-personally]
     difficulty: beginner
     article: areas-of-life
@@ -130,7 +130,7 @@ recommendations:
     habit: do_finances
     frequency: weekly
     title: Check Your Spending
-    description: A quick weekly look keeps surprises small.
+    description: Review your spending every Sunday.
     goals: [grow-personally]
     difficulty: beginner
     article: areas-of-life
@@ -138,7 +138,7 @@ recommendations:
   - id: dry-january
     habit: stop_drinking
     title: Try a Dry January
-    description: Skip alcohol for the month and check off each day.
+    description: Skip alcohol and check off each day.
     goals: [break-bad-habits]
     difficulty: intermediate
     priority: 100

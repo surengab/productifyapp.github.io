@@ -1,0 +1,160 @@
+---
+layout: null
+sitemap: false
+permalink: /api/v1/discover.json
+---
+{%- comment -%}
+  The iOS app's Discover feed (contract: DISCOVER.md), built from
+  _data/discover/*.yml with plain Liquid, so GitHub Pages' branch build (which
+  skips custom plugins) publishes it. Where _plugins/discover_feed.rb runs
+  (GitHub Actions build) it replaces this page with the same feed plus config
+  validation, a content-hash revision and the git updatedAt.
+  `_scripts/check_discover.py --compare` checks that both give the same feed.
+  ponytail: here revision/updatedAt are the build time (Liquid can't hash or
+  read git), so they move on every deploy; the app only stores revision.
+  Entries whose page can't be found are left out (the plugin fails instead).
+{%- endcomment -%}
+{%- assign origin = "https://productifyapp.org" -%}
+{%- assign d = site.data.discover -%}
+{%- assign units = d.catalog.habits -%}
+{%- assign all_articles = d.articles.articles -%}
+{%- assign candidates = all_articles | where: "enabled", true -%}
+{%- comment -%} Enabled articles with a page, highest priority first (ties keep file order). {%- endcomment -%}
+{%- assign ids = "" -%}
+{%- assign used_cats = "," -%}
+{%- assign used_goals = "," -%}
+{%- assign prios = candidates | map: "priority" | uniq | sort | reverse -%}
+{%- for p in prios -%}
+  {%- assign group = candidates | where: "priority", p -%}
+  {%- for a in group -%}
+    {%- assign doc = site.documents | where: "url", a.path | first -%}
+    {%- unless doc -%}{%- assign doc = site.pages | where: "url", a.path | first -%}{%- endunless -%}
+    {%- if doc -%}
+      {%- assign ids = ids | append: a.id | append: "," -%}
+      {%- assign used_cats = used_cats | append: a.category | append: "," -%}
+      {%- assign g = a.goals | join: "," -%}
+      {%- assign used_goals = used_goals | append: g | append: "," -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endfor -%}
+{%- assign article_ids = ids | split: "," -%}
+{%- assign enabled = "," | append: ids -%}
+{
+"schemaVersion": 1,
+"revision": {{ site.time | date: "%Y%m%d%H%M" | jsonify }},
+"updatedAt": {{ site.time | date: "%Y-%m-%dT%H:%M:%SZ" | jsonify }},
+"language": "en",
+"availableLanguages": ["en"],
+"featured": {
+  "rotation": {"mode": "weekly", "timezone": "UTC", "anchorDate": {{ d.featured.rotation.anchor_date | date: "%Y-%m-%d" | jsonify }}},
+  "scheduled": [
+  {%- assign first = true -%}
+  {%- for s in d.featured.scheduled -%}
+    {%- assign key = "," | append: s.article | append: "," -%}
+    {%- if enabled contains key -%}
+      {%- unless first %},{% endunless -%}{%- assign first = false %}
+    {"articleId": {{ s.article | jsonify }}, "startDate": {{ s.start | date: "%Y-%m-%d" | jsonify }}, "endDate": {{ s.end | date: "%Y-%m-%d" | jsonify }}, "priority": {{ s.priority | jsonify }}}
+    {%- endif -%}
+  {%- endfor %}],
+  {%- assign fallback = "" -%}
+  {%- for id in d.featured.fallback -%}
+    {%- assign key = "," | append: id | append: "," -%}
+    {%- if enabled contains key -%}{%- assign fallback = fallback | append: id | append: "," -%}{%- endif -%}
+  {%- endfor %}
+  "fallbackArticleIds": {{ fallback | split: "," | jsonify }}
+},
+"categories": [
+{%- assign first = true -%}
+{%- assign cprios = d.categories.categories | map: "priority" | uniq | sort | reverse -%}
+{%- for p in cprios -%}
+  {%- assign group = d.categories.categories | where: "priority", p -%}
+  {%- for c in group -%}
+    {%- assign key = "," | append: c.id | append: "," -%}
+    {%- if used_cats contains key -%}
+      {%- unless first %},{% endunless -%}{%- assign first = false %}
+  {"id": {{ c.id | jsonify }}, "title": {{ c.title | jsonify }}, "priority": {{ c.priority | jsonify }}}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endfor %}],
+"goals": [
+{%- assign first = true -%}
+{%- assign gprios = d.goals.goals | map: "priority" | uniq | sort | reverse -%}
+{%- for p in gprios -%}
+  {%- assign group = d.goals.goals | where: "priority", p -%}
+  {%- for gl in group -%}
+    {%- assign key = "," | append: gl.id | append: "," -%}
+    {%- if used_goals contains key -%}
+      {%- assign members = "" -%}
+      {%- assign hids = "" -%}
+      {%- assign tids = "" -%}
+      {%- for id in article_ids -%}
+        {%- assign a = all_articles | where: "id", id | first -%}
+        {%- if a.goals contains gl.id -%}
+          {%- assign members = members | append: id | append: "," -%}
+          {%- for h in a.action_plan.habits -%}{%- assign hids = hids | append: h.id | append: "," -%}{%- endfor -%}
+          {%- if a.action_plan.template -%}{%- assign tids = tids | append: a.action_plan.template | append: "," -%}{%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {%- for r in d.recommendations.recommendations -%}
+        {%- if r.goals contains gl.id -%}{%- assign hids = hids | append: r.habit | append: "," -%}{%- endif -%}
+      {%- endfor -%}
+      {%- unless first %},{% endunless -%}{%- assign first = false %}
+  {"id": {{ gl.id | jsonify }}, "title": {{ gl.title | jsonify }}, "description": {{ gl.description | jsonify }}
+    {%- if gl.icon %}, "icon": {{ gl.icon | jsonify }}{% endif -%}
+    , "priority": {{ gl.priority | jsonify }}, "articleIds": {{ members | split: "," | jsonify }}, "habitIds": {{ hids | split: "," | uniq | jsonify }}, "templateIds": {{ tids | split: "," | uniq | jsonify }}}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endfor %}],
+"articles": [
+{%- for id in article_ids -%}
+  {%- assign a = all_articles | where: "id", id | first -%}
+  {%- assign doc = site.documents | where: "url", a.path | first -%}
+  {%- unless doc -%}{%- assign doc = site.pages | where: "url", a.path | first -%}{%- endunless -%}
+  {%- assign image = a.image | default: doc.image -%}
+  {%- assign thumb = image -%}
+  {%- unless a.image -%}{%- if doc.image_small -%}{%- assign thumb = doc.image_small -%}{%- endif -%}{%- endunless -%}
+  {%- assign minutes = a.reading_minutes | default: doc.read_time | plus: 0 -%}
+  {%- assign related = "" -%}
+  {%- for r in a.related -%}
+    {%- assign key = "," | append: r | append: "," -%}
+    {%- if enabled contains key -%}{%- assign related = related | append: r | append: "," -%}{%- endif -%}
+  {%- endfor -%}
+  {%- assign plan = a.action_plan -%}
+  {%- unless forloop.first %},{% endunless %}
+  {"id": {{ a.id | jsonify }}, "url": {{ origin | append: a.path | jsonify }}, "title": {{ a.title | jsonify }}, "description": {{ a.description | jsonify }}, "articleTitle": {{ doc.title | jsonify }},
+   "category": {{ a.category | jsonify }}, "goalIds": {{ a.goals | jsonify }}, "priority": {{ a.priority | jsonify }}, "difficulty": {{ a.difficulty | jsonify }}, "dailyCommitmentMinutes": {{ a.daily_minutes | jsonify }}, "readingTimeMinutes": {{ minutes | jsonify }},
+   "imageUrl": {{ origin | append: image | jsonify }}, "thumbnailUrl": {{ origin | append: thumb | jsonify }}, "language": {{ doc.lang | default: site.lang | default: "en" | jsonify }},
+   {%- if a.min_app_version %} "minAppVersion": {{ a.min_app_version | append: "" | jsonify }},{% endif %} "relatedArticleIds": {{ related | split: "," | jsonify }},
+   "actionPlan": {"id": {{ a.id | jsonify }}, "title": {{ plan.title | jsonify }}
+     {%- if plan.description %}, "description": {{ plan.description | jsonify }}{% endif -%}
+     , "habits": [
+     {%- for h in plan.habits -%}
+       {%- unless forloop.first %}, {% endunless -%}
+       {"habitId": {{ h.id | jsonify }}{% if h.target %}, "suggestedTarget": {{ h.target | jsonify }}, "unit": {{ units[h.id] | jsonify }}{% endif %}, "frequency": {{ h.frequency | default: "daily" | jsonify }}}
+     {%- endfor -%}
+     ]{% if plan.template %}, "templateId": {{ plan.template | jsonify }}{% endif %}}}
+{%- endfor %}],
+"recommendations": [
+{%- assign first = true -%}
+{%- assign recs = d.recommendations.recommendations -%}
+{%- assign rprios = recs | map: "priority" | uniq | sort | reverse -%}
+{%- for p in rprios -%}
+  {%- assign group = recs | where: "priority", p -%}
+  {%- for r in group -%}
+    {%- assign rgoals = "" -%}
+    {%- for gid in r.goals -%}
+      {%- assign key = "," | append: gid | append: "," -%}
+      {%- if used_goals contains key -%}{%- assign rgoals = rgoals | append: gid | append: "," -%}{%- endif -%}
+    {%- endfor -%}
+    {%- assign key = "," | append: r.article | append: "," -%}
+    {%- unless first %},{% endunless -%}{%- assign first = false %}
+  {"id": {{ r.id | jsonify }}, "title": {{ r.title | jsonify }}, "description": {{ r.description | jsonify }}, "goalIds": {{ rgoals | split: "," | jsonify }}
+    {%- if r.difficulty %}, "difficulty": {{ r.difficulty | jsonify }}{% endif -%}
+    {%- if r.article and enabled contains key %}, "relatedArticleId": {{ r.article | jsonify }}{% endif -%}
+    , "priority": {{ r.priority | jsonify }}
+    {%- if r.available_from %}, "availableFrom": {{ r.available_from | date: "%Y-%m-%d" | jsonify }}{% endif -%}
+    {%- if r.available_until %}, "availableUntil": {{ r.available_until | date: "%Y-%m-%d" | jsonify }}{% endif -%}
+    , "habitId": {{ r.habit | jsonify }}{% if r.target %}, "suggestedTarget": {{ r.target | jsonify }}, "unit": {{ units[r.habit] | jsonify }}{% endif %}, "frequency": {{ r.frequency | default: "daily" | jsonify }}}
+  {%- endfor -%}
+{%- endfor %}]
+}

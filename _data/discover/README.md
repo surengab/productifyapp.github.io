@@ -122,6 +122,12 @@ python3 _scripts/check_discover.py _site --compare _site_without_discover
 The same checks run in GitHub Actions before every deploy; a failure keeps the
 current site and feed online.
 
+While the site is published by GitHub Pages' branch build (Settings › Pages ›
+Source: "Deploy from a branch"), custom plugins don't run: the feed comes from
+the plain Liquid template `api/v1/discover.json` and nothing is validated on
+deploy. A mistake doesn't break the site, but an entry whose page path is wrong
+is silently left out, so run the build above before pushing.
+
 ## Preview an article as the app shows it
 
 Open the article in Safari on a Mac, choose Develop › Show JavaScript Console
@@ -145,5 +151,5 @@ download links, system font, transparent background.
 | `cover image "…" not found` | Fix the `image` path; it must exist in the repo. |
 | `… is not a date like 2027-01-31` | Use `YYYY-MM-DD`. |
 | `fallback needs at least one enabled article` | Keep at least one enabled article in the rotation. |
-| `move its Discover settings to _discover/articles.yml` | Remove `app:` / `discover:` keys from the article file. |
+| `move its Discover settings to _data/discover/articles.yml` | Remove `app:` / `discover:` keys from the article file. |
 | `Discover changed SEO output: …` | Something now makes pages depend on Discover; undo it. |

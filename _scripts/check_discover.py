@@ -11,7 +11,9 @@ Usage (after `jekyll build`):
 3. The feed is not in the sitemap.
 4. With --compare: a build made with DISCOVER_DISABLED=1 has identical HTML
    pages, SEO metadata, dates and sitemap, so Discover changes nothing a
-   search engine sees.
+   search engine sees; and its feed (the plain Liquid version that GitHub
+   Pages' branch build publishes) matches the plugin's, apart from revision
+   and updatedAt.
 The feed's own config rules are enforced earlier, by _plugins/discover_feed.rb.
 """
 import json
@@ -40,7 +42,7 @@ def built(url):
 
 feed_file = SITE / 'api/v1/discover.json'
 if not feed_file.is_file():
-    err('api/v1/discover.json was not built (is _discover/ missing, or DISCOVER_DISABLED set?)')
+    err('api/v1/discover.json was not built (is _data/discover/ or api/v1/discover.json missing?)')
     feed = {}
 else:
     feed = json.loads(feed_file.read_text(encoding='utf-8'))
@@ -108,7 +110,7 @@ for folder in ('_guides', '_blog', '_solutions', '_features', '_compare'):
     for path in sorted((ROOT / folder).glob('*.html')):
         front = path.read_text(encoding='utf-8').split('\n---', 1)[0]
         if re.search(r'^(app|discover):', front, re.M):
-            err(f'{path.relative_to(ROOT)}: move its Discover settings to _discover/articles.yml')
+            err(f'{path.relative_to(ROOT)}: move its Discover settings to _data/discover/articles.yml')
 
 sitemap = SITE / 'sitemap.xml'
 if sitemap.is_file() and '/api/' in sitemap.read_text(encoding='utf-8'):
@@ -118,6 +120,15 @@ if '--compare' in sys.argv:
     other = Path(sys.argv[sys.argv.index('--compare') + 1])
     diff = compare(snapshot(other), snapshot(SITE))
     errors += [f'Discover changed SEO output: {line}' for line in diff]
+    liquid = other / 'api/v1/discover.json'
+    if not liquid.is_file():
+        err(f'{liquid} was not built')
+    elif feed:
+        plain = json.loads(liquid.read_text(encoding='utf-8'))
+        for key in ('revision', 'updatedAt'):
+            plain.pop(key, None)
+        if plain != {k: v for k, v in feed.items() if k not in ('revision', 'updatedAt')}:
+            err('the Liquid feed (api/v1/discover.json) differs from the plugin feed: keep them in step')
 
 if errors:
     print('Discover check failed:\n  ' + '\n  '.join(errors))

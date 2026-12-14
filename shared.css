@@ -1071,13 +1071,28 @@ html.app .resource-shell { display: block; max-width: none; padding: 0; }
 html.app .section { padding: 12px 0 40px; }
 html.app .container { padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
 html.app h1 { font-size: 1.65rem; letter-spacing: -.4px; line-height: 1.2; margin-bottom: 12px; }
-html.app .article h2 { font-size: 1.3rem; letter-spacing: -.2px; margin: 36px 0 12px; }
-html.app .article h3 { font-size: 1.08rem; }
-html.app .article p, html.app .check-list li, html.app .article li { font-size: 1rem; line-height: 1.7; }
+html.app .article h2 { font-size: 1.22rem; letter-spacing: -.2px; line-height: 1.3; margin: 30px 0 10px; }
+html.app .article h3 { font-size: 1.06rem; margin: 22px 0 8px; }
+html.app .article p, html.app .check-list li, html.app .article li { font-size: 1rem; line-height: 1.6; }
 html.app .lead { font-size: 1.05rem; line-height: 1.65; }
 html.app .article-cover { border-radius: 16px; margin: 20px 0; }
 html.app .article img { height: auto; }
 html.app .article table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+/* `app-title`: the app draws the in-app title and "HABITS · 6 MIN READ" above the
+   page (articles in the Discover feed), so the page's own title, category and
+   date line are hidden. Presentation only: the HTML, dates and metadata are
+   unchanged. */
+html.app-title .article-meta, html.app-title #article-heading,
+html.app-title .page-hero .eyebrow, html.app-title .solution-meta-date,
+html.app-title #page-hero-heading { display: none !important; }
+html.app-title .page-hero { padding-top: 12px; } /* same top space as an article (.section) */
+/* The app shows a one-line key takeaway under its title instead of the page's
+   intro and Quick answer, and a shorter cover (2:1 instead of 3:2). */
+html.app-title .article > .lead, html.app-title .article > .article-summary,
+html.app-title .page-hero__inner > p { display: none !important; } /* solution heroes: intro, "Updated ..." */
+html.app-title .page-hero .container > * { gap: 0 !important; } /* the emptied hero text leaves no gap */
+html.app-title .article-cover, html.app-title .page-hero img { aspect-ratio: 2 / 1; height: auto; object-fit: cover; }
+html.app-title .article-cover { margin-top: 4px; }
 
 html.app.dark {
     color-scheme: dark;

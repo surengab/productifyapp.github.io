@@ -7,12 +7,13 @@ native UI, habit creation, catalog validation, entitlements and analytics.
 
 This file is kept identical in both repositories:
 `surengab/productifyapp.github.io` (website) and the Productify iOS repo.
-Editor how-to: `_discover/README.md` in the website repo.
+Editor how-to: `_data/discover/README.md` in the website repo.
 
 | Piece | Where (website repo) |
 |---|---|
-| Discover configuration | `_discover/*.yml` (Pages CMS: "App Discover: …") |
-| Feed builder and validation | `_plugins/discover_feed.rb` |
+| Discover configuration | `_data/discover/*.yml` (Pages CMS: "App Discover: …") |
+| Feed builder | `api/v1/discover.json` (plain Liquid; what GitHub Pages' branch build publishes) |
+| Feed builder with validation | `_plugins/discover_feed.rb` (runs in the GitHub Actions build and replaces the Liquid version with the same feed) |
 | Unit tests | `_scripts/test_discover_feed.rb` |
 | Feed and SEO checks (CI) | `_scripts/check_discover.py`, `_scripts/seo_snapshot.py`, `.github/workflows/jekyll.yml` |
 | In-app reading mode | `IN-APP READER` block at the end of `shared.css` |
@@ -174,8 +175,8 @@ Editor how-to: `_discover/README.md` in the website repo.
 | Field | Type | Meaning |
 |---|---|---|
 | `schemaVersion` | int | `1`. Bumped only for a breaking change. An app that doesn't know the version keeps its cached feed. |
-| `revision` | string | 12-character hash of the content. Changes exactly when something the app shows changes; use it to skip work when nothing changed. |
-| `updatedAt` | ISO 8601 UTC | Last commit to `_discover/`. Never the build time, and independent of article dates. |
+| `revision` | string | 12 characters. Plugin build: hash of the content, changes exactly when something the app shows changes. Liquid build: the build time (`YYYYMMDDhhmm`), so it changes on every deploy. |
+| `updatedAt` | ISO 8601 UTC | Plugin build: last commit to `_data/discover/`, independent of article dates. Liquid build: the build time. |
 | `language` | string | Language of this feed. |
 | `availableLanguages` | [string] | Languages with a feed. Only `en` today. |
 | `featured` | object | Featured schedule (below). |
@@ -261,7 +262,7 @@ Reference implementations with tests: `Discover.featured_article` and
 
 - **Habit id**: the built-in habit's localization key without `_text`
   (`read` ↔ `read_text` in `StaticHabitsSet.swift`). The full list with units is
-  in `_discover/catalog.yml`, mirrored from app commit b1350274.
+  in `_data/discover/catalog.yml`, mirrored from app commit b1350274.
 - **Template id**: the template's name in `HabitTemplates.json`, lowercased,
   apostrophes removed, other characters turned into `-`
   (`Seneca's Evening Review` → `senecas-evening-review`). All templates are
@@ -285,9 +286,18 @@ The app loads the article's normal URL in a `WKWebView` and, with a
 `WKUserScript` at document start (main frame only), runs:
 
 ```js
-document.documentElement.classList.add('app', 'dark');      // or 'light', from the app theme
+document.documentElement.classList.add('app', 'dark', 'app-title'); // or 'light', from the app theme
 window['ga-disable-G-M3DE9J4KYW'] = true;                   // the site's GA4; Discover is tracked in Firebase
 ```
+
+`app-title` is added only for articles in the feed: the app then draws
+"CATEGORY · N MIN READ", the in-app `title` and a key takeaway (the article's
+`description`) natively above the page, and `shared.css` hides the page's own
+h1, category tag, Published/Updated line, intro (`.lead`) and Quick answer
+(`.article-summary`); on solution pages the hero eyebrow, date line, h1 and intro.
+The cover is shown at 2:1. A page reached through a link
+inside an article gets no `app-title` and keeps its own title. CSS only: the
+HTML, dates and structured data don't change.
 
 `shared.css` then hides the header, navigation, footer, breadcrumb, sidebar,
 sticky/inline/banner CTAs, the download popup, QR codes, App Store and
@@ -314,7 +324,7 @@ Never list a language without a feed.
 
 ## SEO guarantees (checked before every deploy)
 
-- Discover settings live only in `_discover/`; content files with `app:` or
+- Discover settings live only in `_data/discover/`; content files with `app:` or
   `discover:` keys fail the build.
 - A second build with `DISCOVER_DISABLED=1` must produce identical HTML,
   canonical URLs, titles, descriptions, robots tags, published/modified dates,
@@ -326,8 +336,9 @@ Never list a language without a feed.
 `discover_opened`, `discover_category_selected`, `discover_goal_selected`,
 `discover_featured_article_opened`, `discover_article_opened`,
 `discover_article_completed` (90% scrolled, once per article per session),
-`discover_habit_recommended`, `discover_habit_add_tapped`,
+`discover_action_plan_opened` (the article's action plan sheet), `discover_habit_recommended`, `discover_habit_add_tapped`,
 `discover_habit_created` (only when the habit is saved),
-`discover_template_opened`. Parameters: `article_id`, `category_id`, `habit_id`,
-`template_id`, `source`, `reading_time`, `content_language`; never user-entered
+`discover_template_opened`. Parameters: `article_id`, `category_id`, `goal_id`,
+`habit_id`, `template_id`, `source` (`article`, `daily_pick`, `goal`, `featured`,
+`list`, `category`, `link`), `reading_time`, `content_language`; never user-entered
 text or health data. The primary success metric is `discover_habit_created`.

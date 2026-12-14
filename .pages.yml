@@ -231,14 +231,14 @@ content:
   - name: discover_articles
     label: "App Discover: articles"
     type: file
-    path: _discover/articles.yml
+    path: _data/discover/articles.yml
     format: yaml
     fields:
       - name: articles
         label: Articles in the app
         type: object
         list: true
-        description: "Only articles listed and enabled here appear in the app. Never add app settings to an article itself: that would change its Updated date for Google. Guide: _discover/README.md."
+        description: "Only articles listed and enabled here appear in the app. Never add app settings to an article itself: that would change its Updated date for Google. Guide: _data/discover/README.md."
         fields:
           - { name: id, label: "Id (stable; used in analytics, featured and related)", type: string, required: true }
           - { name: path, label: "Article URL path, e.g. /guides/how-to-start-a-daily-habit/", type: string, required: true }
@@ -265,16 +265,16 @@ content:
                 type: object
                 list: true
                 fields:
-                  - { name: id, label: "Habit id (list: _discover/catalog.yml)", type: string }
+                  - { name: id, label: "Habit id (list: _data/discover/catalog.yml)", type: string }
                   - { name: target, label: "Target (optional)", type: number }
                   - { name: unit, label: "Unit (optional; must be the habit's unit)", type: string }
                   - { name: frequency, label: Frequency, type: select, options: { values: [daily, weekly, monthly] } }
-              - { name: template, label: "Template id (optional; list: _discover/catalog.yml)", type: string }
+              - { name: template, label: "Template id (optional; list: _data/discover/catalog.yml)", type: string }
 
   - name: discover_featured
     label: "App Discover: featured"
     type: file
-    path: _discover/featured.yml
+    path: _data/discover/featured.yml
     format: yaml
     fields:
       - name: rotation
@@ -299,7 +299,7 @@ content:
   - name: discover_recommendations
     label: "App Discover: daily pick"
     type: file
-    path: _discover/recommendations.yml
+    path: _data/discover/recommendations.yml
     format: yaml
     fields:
       - name: recommendations
@@ -309,7 +309,7 @@ content:
         description: "The app shows one a day from those available today."
         fields:
           - { name: id, label: "Id (stable)", type: string, required: true }
-          - { name: habit, label: "Habit id (list: _discover/catalog.yml)", type: string, required: true }
+          - { name: habit, label: "Habit id (list: _data/discover/catalog.yml)", type: string, required: true }
           - { name: target, label: "Target (optional)", type: number }
           - { name: unit, label: "Unit (optional; must be the habit's unit)", type: string }
           - { name: frequency, label: Frequency, type: select, options: { values: [daily, weekly, monthly] } }
@@ -325,7 +325,7 @@ content:
   - name: discover_goals
     label: "App Discover: goals"
     type: file
-    path: _discover/goals.yml
+    path: _data/discover/goals.yml
     format: yaml
     fields:
       - name: goals
@@ -343,7 +343,7 @@ content:
   - name: discover_categories
     label: "App Discover: categories"
     type: file
-    path: _discover/categories.yml
+    path: _data/discover/categories.yml
     format: yaml
     fields:
       - name: categories

@@ -1,6 +1,6 @@
 # Articles shown in the app's Discover tab. Only what is listed here (and enabled)
 # appears in the app; publishing an article on the website does not.
-# Field reference and examples: _discover/README.md.
+# Field reference and examples: _data/discover/README.md.
 #
 # Never add Discover settings to the article files themselves: their git date
 # drives "Updated", JSON-LD dateModified and the sitemap <lastmod>.

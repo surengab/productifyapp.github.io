@@ -19,7 +19,7 @@ class DiscoverFeedTest < Minitest::Test
   UPDATED = "2026-12-14T10:00:00Z"
 
   def config
-    Discover.load_config(File.join(ROOT, "_discover"))
+    Discover.load_config(File.join(ROOT, "_data", "discover"))
   end
 
   # Every article path resolves to a page with a cover and a read time.

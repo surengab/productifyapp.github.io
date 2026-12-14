@@ -1,14 +1,19 @@
 # frozen_string_literal: true
 
 # Builds /api/v1/discover.json, the content feed of the iOS app's Discover tab,
-# from the files in _discover/ (editor guide: _discover/README.md, contract:
-# DISCOVER.md). Article titles in the app, goals, the featured rotation and the
-# Daily Pick pool all live in _discover/; the articles are only read (URL, cover
-# image, read time), never changed, so Discover can't move an article's git date.
+# from the files in _data/discover/ (editor guide: _data/discover/README.md,
+# contract: DISCOVER.md). Article titles in the app, goals, the featured
+# rotation and the Daily Pick pool all live there; the articles are only read
+# (URL, cover image, read time), never changed, so Discover can't move an
+# article's git date.
 #
-# Invalid configuration stops the build with a list of what to fix.
-# DISCOVER_DISABLED=1 skips the feed (CI builds the site that way too and checks
-# that every page and the sitemap come out identical).
+# GitHub Pages' branch build skips this plugin and publishes the plain Liquid
+# version, api/v1/discover.json. Where this plugin runs (GitHub Actions) it
+# replaces that page with the same feed, adding what Liquid can't: config
+# validation (an invalid configuration stops the build with a list of what to
+# fix), a content-hash revision and the git updatedAt.
+# DISCOVER_DISABLED=1 skips the plugin, leaving the Liquid version (CI builds
+# the site that way too, then checks pages, sitemap and feed come out the same).
 require "date"
 require "digest"
 require "json"
@@ -33,11 +38,11 @@ module Discover
   def load_config(dir)
     FILES.to_h do |name|
       path = File.join(dir, "#{name}.yml")
-      raise ConfigError, "_discover/#{name}.yml is missing" unless File.exist?(path)
+      raise ConfigError, "_data/discover/#{name}.yml is missing" unless File.exist?(path)
 
       [name, YAML.safe_load(File.read(path), permitted_classes: [Date]) || {}]
     rescue Psych::SyntaxError => e
-      raise ConfigError, "_discover/#{name}.yml: #{e.message}"
+      raise ConfigError, "_data/discover/#{name}.yml: #{e.message}"
     end
   end
 
@@ -250,7 +255,7 @@ module Discover
     Digest::SHA256.hexdigest(JSON.generate(content))[0, 12]
   end
 
-  # Last commit that touched _discover/ (UTC), so the timestamp moves with the
+  # Last commit that touched _data/discover/ (UTC), so the timestamp moves with the
   # Discover configuration only, never with the build or with article edits.
   def updated_at(dir, repo)
     out, status = Open3.capture2("git", "log", "-1", "--format=%cI", "--", dir, chdir: repo)
@@ -375,7 +380,7 @@ module Jekyll
     def generate(site)
       return if ENV["DISCOVER_DISABLED"] == "1"
 
-      dir = File.join(site.source, "_discover")
+      dir = File.join(site.source, "_data", "discover")
       return unless Dir.exist?(dir)
 
       pages = (site.documents + site.pages).each_with_object({}) do |page, index|
@@ -396,6 +401,7 @@ module Jekyll
       page = PageWithoutAFile.new(site, site.source, "api/v1", "discover.json")
       page.content = "#{JSON.pretty_generate(feed)}\n"
       page.data.merge!("layout" => nil, "sitemap" => false, "render_with_liquid" => false)
+      site.pages.reject! { |p| p.url == page.url } # the Liquid version
       site.pages << page
     rescue Discover::ConfigError => e
       raise Errors::FatalException, "Discover configuration is invalid:#{e.message}"
