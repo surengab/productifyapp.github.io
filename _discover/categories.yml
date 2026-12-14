@@ -1,0 +1,7 @@
+# Category chips in the app's Discover tab, in display order (higher priority first).
+# A category is published only while at least one enabled article uses it.
+categories:
+  - { id: habits, title: Habits, priority: 100 }
+  - { id: routines, title: Routines, priority: 90 }
+  - { id: productivity, title: Productivity, priority: 80 }
+  - { id: personal-growth, title: Personal Growth, priority: 70 }

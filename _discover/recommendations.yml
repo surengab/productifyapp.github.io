@@ -1,0 +1,146 @@
+# "Daily Pick" pool. The app shows one habit a day from the entries available
+# today, rotating on the device (algorithm: DISCOVER.md). `article` must be an
+# article id from articles.yml (dropped from the feed while that article is
+# disabled). available_from / available_until are optional (inclusive, UTC).
+recommendations:
+  - id: daily-reading
+    habit: read
+    target: 10
+    unit: pages
+    title: Read 10 Pages
+    description: A few pages a day adds up to several books a year.
+    goals: [grow-personally, build-consistency]
+    difficulty: beginner
+    article: how-to-start-a-daily-habit
+    priority: 100
+  - id: drink-water
+    habit: drink_some_water
+    target: 2
+    unit: liters
+    title: Drink 2 Liters of Water
+    description: Keep a bottle in sight and sip through the day.
+    goals: [build-consistency]
+    difficulty: beginner
+    article: what-habits-to-track
+    priority: 90
+  - id: daily-walk
+    habit: walk
+    target: 6000
+    unit: steps
+    title: Walk 6,000 Steps
+    description: A walk at lunch or after dinner gets you most of the way.
+    goals: [build-consistency]
+    difficulty: beginner
+    article: how-to-build-habits-that-stick
+    priority: 90
+  - id: five-minute-meditation
+    habit: meditate
+    target: 5
+    unit: minutes
+    title: Meditate for 5 Minutes
+    description: Five quiet minutes is enough to start.
+    goals: [morning-routine]
+    difficulty: beginner
+    article: morning-routine
+    priority: 80
+  - id: morning-stretch
+    habit: stretch
+    target: 10
+    unit: minutes
+    title: Stretch for 10 Minutes
+    description: Loosen up before the day pulls you in.
+    goals: [morning-routine]
+    difficulty: beginner
+    article: morning-routine
+    priority: 80
+  - id: plan-tomorrow
+    habit: plan_the_day
+    title: Plan Tomorrow Tonight
+    description: Write down the one thing tomorrow needs.
+    goals: [sleep-better, be-more-productive]
+    difficulty: beginner
+    article: evening-routine
+    priority: 75
+  - id: weekly-plan
+    habit: plan_the_week
+    frequency: weekly
+    title: Plan Your Week
+    description: Half an hour on Sunday makes the week easier.
+    goals: [be-more-productive]
+    difficulty: beginner
+    article: how-many-goals-should-i-set
+    priority: 70
+  - id: screen-time-limit
+    habit: limit_screen_time
+    target: 2
+    unit: hours
+    title: Cap Screen Time at 2 Hours
+    description: Set a limit and notice what you do instead.
+    goals: [break-bad-habits, sleep-better]
+    difficulty: intermediate
+    article: bad-habits-list
+    priority: 70
+  - id: deep-work-block
+    habit: focus
+    target: 45
+    unit: minutes
+    title: Do 45 Minutes of Deep Work
+    description: One focused block before you open email.
+    goals: [be-more-productive]
+    difficulty: intermediate
+    article: productivity-at-work
+    priority: 65
+  - id: steady-bedtime
+    habit: sleep
+    target: 8
+    unit: hours
+    title: Sleep 8 Hours
+    description: Pick a bedtime and protect it.
+    goals: [sleep-better]
+    difficulty: beginner
+    article: evening-routine
+    priority: 60
+  - id: learn-daily
+    habit: learn
+    target: 20
+    unit: minutes
+    title: Learn for 20 Minutes
+    description: A course, a podcast or a chapter - a little every day.
+    goals: [grow-personally]
+    difficulty: beginner
+    article: areas-of-life
+    priority: 60
+  - id: less-sugar
+    habit: limit_sugar
+    title: Cut Back on Sugar
+    description: Swap one sweet snack a day for fruit or nuts.
+    goals: [break-bad-habits]
+    difficulty: beginner
+    article: bad-habits-list
+    priority: 55
+  - id: quality-time
+    habit: spend_quality_time
+    title: Spend Quality Time
+    description: Phone away, full attention, even for fifteen minutes.
+    goals: [grow-personally]
+    difficulty: beginner
+    article: areas-of-life
+    priority: 50
+  - id: weekly-money-check
+    habit: do_finances
+    frequency: weekly
+    title: Check Your Spending
+    description: A quick weekly look keeps surprises small.
+    goals: [grow-personally]
+    difficulty: beginner
+    article: areas-of-life
+    priority: 45
+  - id: dry-january
+    habit: stop_drinking
+    title: Try a Dry January
+    description: Skip alcohol for the month and check off each day.
+    goals: [break-bad-habits]
+    difficulty: intermediate
+    priority: 100
+    available_from: 2026-12-26
+    available_until: 2027-01-31

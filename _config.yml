@@ -118,6 +118,7 @@ exclude:
   - vendor
   - .bundle
   - README.md
+  - DISCOVER.md
   - CLAUDE.md
   - _scripts
   - marketing

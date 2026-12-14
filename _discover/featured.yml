@@ -1,0 +1,19 @@
+# Featured article at the top of Discover. The app picks it on the device each
+# day (algorithm: DISCOVER.md), so rotation needs no rebuild:
+#   1. the highest-priority `scheduled` entry whose dates include today (UTC);
+#   2. otherwise `fallback`, one article per week, cycling from anchor_date.
+# Disabled articles are skipped automatically.
+rotation:
+  mode: weekly
+  timezone: UTC
+  anchor_date: 2026-12-14   # a Monday: weeks start here
+scheduled:
+  # New Year resolutions
+  - { article: bad-habits-list, start: 2026-12-28, end: 2027-01-10, priority: 100 }
+fallback:
+  - how-to-build-habits-that-stick
+  - how-to-start-a-daily-habit
+  - morning-routine
+  - what-habits-to-track
+  - evening-routine
+  - productivity-at-work

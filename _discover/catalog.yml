@@ -1,0 +1,146 @@
+# Mirror of the Productify iOS habit catalog. It only validates this folder:
+# the build fails on a habit id, unit or template id the app does not have.
+#
+# Source: the Productify iOS repo at commit b1350274 (2026-12-13).
+#   habits:    Productive2/Static Data/StaticHabitsSet.swift. The id is the
+#              localization key without "_text" (read_text -> read); the value
+#              is the habit's goal unit (GoalUnit). The app applies a target in
+#              this unit.
+#   templates: Productive2/Resources/HabitTemplates.json. The id is the name,
+#              lowercased, apostrophes removed, other characters -> "-".
+# Update both lists when habits or templates are added, renamed or removed in the app.
+
+habits:
+  be_happy: times
+  brush_teeth: times
+  buy_gift: count
+  buy_groceries: times
+  clean_email_inbox: times
+  cook_dinner: times
+  daily_burn_calories: kcal
+  do_finances: times
+  do_laundry: times
+  doyoga: minutes
+  drink_coffee: cups
+  drink_some_milk: ml
+  drink_some_water: liters
+  drink_tea: cups
+  eat_good_meal: times
+  eat_some_fruit: count
+  feed_cat: times
+  feed_dog: times
+  feed_fish: times
+  focus: minutes
+  give_hug_kiss: count
+  gym: minutes
+  learn: minutes
+  learn_code: hours
+  learn_drive: hours
+  learn_language: hours
+  learn_software: hours
+  limit_coffee: times
+  limit_over_eating: times
+  limit_screen_time: hours
+  limit_sugar: times
+  limit_video_games: hours
+  listen: minutes
+  make_todo: times
+  massage: times
+  meditate: minutes
+  mind_cleaning: minutes
+  phone_call: times
+  plan_the_day: times
+  plan_the_trip: times
+  plan_the_week: times
+  play_chess: times
+  play_renju: times
+  practice_instrument: hours
+  practice_photograhpy: times
+  pull_ups: times
+  push_ups: times
+  read: pages
+  ride_bike: km
+  run: km
+  sing_song: times
+  sit_ups: reps
+  sleep: hours
+  spend_quality_time: count
+  squats: count
+  stop_drinking: times
+  stop_smoking: times
+  stretch: minutes
+  swim: meters
+  take_medication: times
+  take_vitamin: times
+  talk_with_boyfriend: count
+  talk_with_girlfriend: count
+  track_daily_calories: kcal
+  walk: steps
+  walk_dog: times
+  water_plants: times
+  work: hours
+
+templates:
+  # Stoic Living (premium)
+  - the-stoic-day
+  - marcus-aurelius-meditations
+  - senecas-evening-review
+  - the-dichotomy-of-control
+  - voluntary-discomfort
+  - memento-mori
+  # Morning Rituals (premium)
+  - minimalist-morning
+  - high-performance-morning
+  - the-5-am-club
+  - the-morning-savers
+  # Evening Wind-Down (premium)
+  - digital-sunset
+  - sleep-ready-routine
+  - evening-review
+  # Break Bad Habits (premium)
+  - quit-sugar
+  - less-phone
+  - quit-smoking
+  - no-alcohol
+  - no-late-night-snacking
+  # Health & Fitness (premium)
+  - 10k-steps
+  - hydration
+  - eat-clean
+  - beginner-strength
+  # Productivity (premium)
+  - the-priority-protocol
+  - deep-work
+  - pomodoro
+  - time-blocking
+  - the-ivy-lee-method
+  # Mind & Body (premium)
+  - stress-relief
+  - daily-mindfulness
+  - dopamine-detox
+  - self-care-sunday
+  # Challenges (premium)
+  - 75-soft
+  - no-spend-month
+  - 30-day-reading
+  - sober-october
+  # Learning (premium)
+  - language-learner
+  - lifelong-learner
+  # Students (premium)
+  - study-smart
+  - exam-prep
+  # Money (premium)
+  - money-basics
+  - smart-saver
+  # Creators & Thinkers (premium)
+  - the-franklin-schedule
+  - darwins-thinking-walks
+  # Writers & Intellectuals (premium)
+  - the-hemingway-method
+  - the-hotel-room-method
+  - the-marathon-novelist
+  - the-kafka-method
+  # Athletes & Legends (premium)
+  - the-elite-practice
+  - the-champions-roadwork

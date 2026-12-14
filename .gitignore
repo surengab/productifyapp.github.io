@@ -5,7 +5,12 @@ _site/
 .bundle/
 vendor/
 .DS_Store
+.claude/
 
 # Internal working files — not part of the site build
 marketing/
 concurents/
+
+# Python bytecode from _scripts/build_printables.py
+__pycache__/
+_site_without_discover/

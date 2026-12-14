@@ -228,6 +228,133 @@ content:
     format: yaml-frontmatter
     fields: *resource_index_fields
 
+  - name: discover_articles
+    label: "App Discover: articles"
+    type: file
+    path: _discover/articles.yml
+    format: yaml
+    fields:
+      - name: articles
+        label: Articles in the app
+        type: object
+        list: true
+        description: "Only articles listed and enabled here appear in the app. Never add app settings to an article itself: that would change its Updated date for Google. Guide: _discover/README.md."
+        fields:
+          - { name: id, label: "Id (stable; used in analytics, featured and related)", type: string, required: true }
+          - { name: path, label: "Article URL path, e.g. /guides/how-to-start-a-daily-habit/", type: string, required: true }
+          - { name: enabled, label: Show in app, type: boolean }
+          - { name: title, label: "In-app title (max 40 characters)", type: string, required: true }
+          - { name: description, label: "In-app description (max 140 characters)", type: text, required: true }
+          - { name: image, label: "Cover image override (optional, e.g. /assets/blog/x.webp)", type: string }
+          - { name: category, label: "Category id (from categories)", type: string, required: true }
+          - { name: goals, label: "Goal ids (from goals)", type: string, list: true }
+          - { name: priority, label: "Priority (higher shows first)", type: number }
+          - { name: difficulty, label: Difficulty, type: select, options: { values: [beginner, intermediate, advanced] } }
+          - { name: daily_minutes, label: "Daily commitment in minutes", type: number }
+          - { name: reading_minutes, label: "Read time override in minutes (optional)", type: number }
+          - { name: min_app_version, label: "Minimum app version (optional, e.g. 5.36)", type: string }
+          - { name: related, label: "Related article ids", type: string, list: true }
+          - name: action_plan
+            label: Action plan
+            type: object
+            fields:
+              - { name: title, label: Title, type: string }
+              - { name: description, label: Description, type: text }
+              - name: habits
+                label: Recommended habits
+                type: object
+                list: true
+                fields:
+                  - { name: id, label: "Habit id (list: _discover/catalog.yml)", type: string }
+                  - { name: target, label: "Target (optional)", type: number }
+                  - { name: unit, label: "Unit (optional; must be the habit's unit)", type: string }
+                  - { name: frequency, label: Frequency, type: select, options: { values: [daily, weekly, monthly] } }
+              - { name: template, label: "Template id (optional; list: _discover/catalog.yml)", type: string }
+
+  - name: discover_featured
+    label: "App Discover: featured"
+    type: file
+    path: _discover/featured.yml
+    format: yaml
+    fields:
+      - name: rotation
+        label: Weekly rotation
+        type: object
+        fields:
+          - { name: mode, label: Mode, type: select, options: { values: [weekly] } }
+          - { name: timezone, label: Time zone, type: select, options: { values: [UTC] } }
+          - { name: anchor_date, label: "Anchor date (a Monday)", type: date, options: { format: "yyyy-MM-dd" } }
+      - name: scheduled
+        label: Scheduled features
+        type: object
+        list: true
+        description: "Shown instead of the rotation between these dates (inclusive, UTC). Highest priority wins when dates overlap."
+        fields:
+          - { name: article, label: "Article id", type: string }
+          - { name: start, label: Start, type: date, options: { format: "yyyy-MM-dd" } }
+          - { name: end, label: End, type: date, options: { format: "yyyy-MM-dd" } }
+          - { name: priority, label: Priority, type: number }
+      - { name: fallback, label: "Rotation, one article per week (article ids)", type: string, list: true }
+
+  - name: discover_recommendations
+    label: "App Discover: daily pick"
+    type: file
+    path: _discover/recommendations.yml
+    format: yaml
+    fields:
+      - name: recommendations
+        label: Habit recommendations
+        type: object
+        list: true
+        description: "The app shows one a day from those available today."
+        fields:
+          - { name: id, label: "Id (stable)", type: string, required: true }
+          - { name: habit, label: "Habit id (list: _discover/catalog.yml)", type: string, required: true }
+          - { name: target, label: "Target (optional)", type: number }
+          - { name: unit, label: "Unit (optional; must be the habit's unit)", type: string }
+          - { name: frequency, label: Frequency, type: select, options: { values: [daily, weekly, monthly] } }
+          - { name: title, label: "Title (max 40 characters)", type: string, required: true }
+          - { name: description, label: "Description (max 100 characters)", type: text, required: true }
+          - { name: goals, label: "Goal ids", type: string, list: true }
+          - { name: difficulty, label: Difficulty, type: select, options: { values: [beginner, intermediate, advanced] } }
+          - { name: article, label: "Related article id (optional)", type: string }
+          - { name: priority, label: Priority, type: number }
+          - { name: available_from, label: "Available from (optional)", type: date, options: { format: "yyyy-MM-dd" } }
+          - { name: available_until, label: "Available until (optional)", type: date, options: { format: "yyyy-MM-dd" } }
+
+  - name: discover_goals
+    label: "App Discover: goals"
+    type: file
+    path: _discover/goals.yml
+    format: yaml
+    fields:
+      - name: goals
+        label: Goals
+        type: object
+        list: true
+        description: "Published only while an enabled article lists the goal."
+        fields:
+          - { name: id, label: "Id (stable)", type: string, required: true }
+          - { name: title, label: "Title (max 32 characters)", type: string, required: true }
+          - { name: description, label: "Description (max 100 characters)", type: text, required: true }
+          - { name: icon, label: "SF Symbols icon name", type: string }
+          - { name: priority, label: Priority, type: number }
+
+  - name: discover_categories
+    label: "App Discover: categories"
+    type: file
+    path: _discover/categories.yml
+    format: yaml
+    fields:
+      - name: categories
+        label: Categories
+        type: object
+        list: true
+        fields:
+          - { name: id, label: "Id (stable)", type: string, required: true }
+          - { name: title, label: Title, type: string, required: true }
+          - { name: priority, label: Priority, type: number }
+
   - name: navigation
     label: Navigation menu
     type: file

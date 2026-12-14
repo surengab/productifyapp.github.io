@@ -1050,3 +1050,42 @@ a.cta-secondary {
 @media (prefers-reduced-motion: reduce) {
     .download-popup--featured[open], .download-popup--featured[open] .download-popup__day i { animation: none; }
 }
+
+/* --- IN-APP READER --------------------------------------------------------
+   The iOS app's Discover tab adds `app` and `light` or `dark` to <html> before
+   the page renders. Regular visitors never get these classes, so nothing below
+   changes the public site. The page is drawn over the app's own background:
+   keep it transparent. `-apple-system-body` follows the reader's Dynamic Type
+   size, and the rem-based type scales with it. */
+html.app { font: -apple-system-body; scroll-behavior: auto; -webkit-text-size-adjust: 100%; }
+html.app body { font-family: -apple-system, system-ui, sans-serif; overflow-x: hidden; }
+html.app, html.app body, html.app .section, html.app .section--alt { background: transparent; }
+html.app .navbar, html.app .mobile-nav, html.app .mobile-nav-backdrop, html.app .footer,
+html.app .sticky-cta, html.app .download-popup, html.app .cta-banner, html.app .inline-cta,
+html.app .mid-cta, html.app .product-tour, html.app .qr-handoff, html.app .l10n-cta,
+html.app .breadcrumb, html.app .resource-sidebar, html.app .resource-skip, html.app .toc-rail-outer,
+html.app .printable-next, html.app .also-in, html.app .appstore-badge-link, html.app .download-button { display: none !important; }
+html.app a[href^="/download"], html.app a[href*="apps.apple.com"],
+html.app .appstore-badge-link + p { display: none !important; } /* the "Free to download" note under hero badges */
+html.app .resource-shell { display: block; max-width: none; padding: 0; }
+html.app .section { padding: 12px 0 40px; }
+html.app .container { padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
+html.app h1 { font-size: 1.65rem; letter-spacing: -.4px; line-height: 1.2; margin-bottom: 12px; }
+html.app .article h2 { font-size: 1.3rem; letter-spacing: -.2px; margin: 36px 0 12px; }
+html.app .article h3 { font-size: 1.08rem; }
+html.app .article p, html.app .check-list li, html.app .article li { font-size: 1rem; line-height: 1.7; }
+html.app .lead { font-size: 1.05rem; line-height: 1.65; }
+html.app .article-cover { border-radius: 16px; margin: 20px 0; }
+html.app .article img { height: auto; }
+html.app .article table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+html.app.dark {
+    color-scheme: dark;
+    --bg: transparent; --bg-alt: rgba(255,255,255,.05); --bg-alt-2: rgba(255,255,255,.08);
+    --surface: rgba(255,255,255,.06); --border: rgba(255,255,255,.12); --border-hover: rgba(255,255,255,.2);
+    --ink: #F5F5F7; --ink-2: #D4D4D8; --ink-muted: #A1A1AA; --ink-faint: #71717A;
+    --blue: #60A5FA; --blue-dark: #93C5FD; --blue-light: #93C5FD;
+    --blue-dim: rgba(96,165,250,.12); --blue-mid: rgba(96,165,250,.2); --blue-glow: rgba(96,165,250,.25);
+    --shadow-xs: none; --shadow-sm: none; --shadow-md: none; --shadow-lg: none;
+}
+html.app.dark .article-summary { background: rgba(255,255,255,.06); }

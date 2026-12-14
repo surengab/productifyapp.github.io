@@ -1,0 +1,248 @@
+# Articles shown in the app's Discover tab. Only what is listed here (and enabled)
+# appears in the app; publishing an article on the website does not.
+# Field reference and examples: _discover/README.md.
+#
+# Never add Discover settings to the article files themselves: their git date
+# drives "Updated", JSON-LD dateModified and the sitemap <lastmod>.
+articles:
+  - id: how-to-build-habits-that-stick
+    path: /guides/how-to-build-habits-that-stick/
+    enabled: true
+    title: Make Your Habits Stick
+    description: When a habit slips, change the plan, not your willpower.
+    category: habits
+    goals: [build-consistency]
+    priority: 100
+    difficulty: beginner
+    daily_minutes: 10
+    related: [how-to-start-a-daily-habit, how-long-to-build-a-habit]
+    action_plan:
+      title: Put it into practice
+      description: Pick one and keep it small for a week.
+      habits:
+        - { id: walk, target: 4000, unit: steps }
+        - { id: drink_some_water, target: 1.5, unit: liters }
+        - { id: read, target: 10, unit: pages }
+
+  - id: how-to-start-a-daily-habit
+    path: /guides/how-to-start-a-daily-habit/
+    enabled: true
+    title: Start Small
+    description: One small action, one reliable cue and a simple first-week plan.
+    category: habits
+    goals: [build-consistency, morning-routine]
+    priority: 95
+    difficulty: beginner
+    daily_minutes: 10
+    related: [how-to-build-habits-that-stick, morning-routine]
+    action_plan:
+      title: Put it into practice
+      description: Choose the one habit you want to start this week.
+      habits:
+        - { id: read, target: 10, unit: pages }
+        - { id: stretch, target: 5, unit: minutes }
+        - { id: meditate, target: 5, unit: minutes }
+      template: minimalist-morning
+
+  - id: morning-routine
+    path: /solutions/morning-routine/
+    enabled: true
+    title: Win Your Morning
+    description: A few small habits for a calmer, more intentional start to the day.
+    image: /assets/solutions/morning-routine.webp   # the page shows it in its hero; its front matter has only the site-wide social image
+    category: routines
+    goals: [morning-routine, build-consistency]
+    priority: 90
+    difficulty: beginner
+    daily_minutes: 15
+    reading_minutes: 5   # solution pages have no read_time; measured at the site's ~260 words a minute
+    related: [evening-routine, how-to-start-a-daily-habit]
+    action_plan:
+      title: Build your morning
+      description: Start with one or two. Add more once they feel easy.
+      habits:
+        - { id: drink_some_water, target: 0.5, unit: liters }
+        - { id: stretch, target: 10, unit: minutes }
+        - { id: meditate, target: 5, unit: minutes }
+        - { id: plan_the_day }
+      template: minimalist-morning
+
+  - id: evening-routine
+    path: /solutions/evening-routine/
+    enabled: true
+    title: Wind Down Well
+    description: A short evening routine that still works on tired nights.
+    category: routines
+    goals: [sleep-better]
+    priority: 85
+    difficulty: beginner
+    daily_minutes: 20
+    reading_minutes: 6   # solution pages have no read_time; measured at the site's ~260 words a minute
+    related: [morning-routine]
+    action_plan:
+      title: Build your evening
+      description: One anchor habit is enough to start.
+      habits:
+        - { id: read, target: 10, unit: pages }
+        - { id: limit_screen_time, target: 1, unit: hours }
+        - { id: plan_the_day }
+        - { id: sleep, target: 8, unit: hours }
+      template: digital-sunset
+
+  - id: what-habits-to-track
+    path: /blog/what-habits-to-track/
+    enabled: true
+    title: Find Your Next Habit
+    description: 30 ideas for daily and weekly habits, with what to track for each.
+    category: habits
+    goals: [build-consistency, grow-personally]
+    priority: 80
+    difficulty: beginner
+    daily_minutes: 20
+    related: [how-to-start-a-daily-habit, areas-of-life]
+    action_plan:
+      title: Pick your first habits
+      description: Choose one or two to try this week.
+      habits:
+        - { id: walk, target: 6000, unit: steps }
+        - { id: drink_some_water, target: 2, unit: liters }
+        - { id: read, target: 10, unit: pages }
+        - { id: plan_the_week, frequency: weekly }
+
+  - id: how-to-break-bad-habits
+    path: /guides/how-to-break-bad-habits/
+    enabled: true
+    title: Break the Cycle
+    description: Find the cue and the reward behind a habit, then replace the routine.
+    category: habits
+    goals: [break-bad-habits]
+    priority: 75
+    difficulty: intermediate
+    daily_minutes: 10
+    related: [bad-habits-list]
+    action_plan:
+      title: Replace one habit
+      description: Track the habit you want less of, one day at a time.
+      habits:
+        - { id: limit_screen_time, target: 2, unit: hours }
+        - { id: stop_smoking }
+        - { id: limit_sugar }
+      template: less-phone
+
+  - id: bad-habits-list
+    path: /blog/bad-habits-list/
+    enabled: true
+    title: Let Go of Bad Habits
+    description: Common habits worth breaking, and what to do instead.
+    category: habits
+    goals: [break-bad-habits]
+    priority: 70
+    difficulty: beginner
+    daily_minutes: 5
+    related: [how-to-break-bad-habits]
+    action_plan:
+      title: Start with one
+      description: Pick the habit that costs you the most.
+      habits:
+        - { id: limit_screen_time, target: 2, unit: hours }
+        - { id: limit_sugar }
+        - { id: limit_coffee }
+      template: quit-sugar
+
+  - id: productivity-at-work
+    path: /solutions/productivity-at-work/
+    enabled: true
+    title: Make Time for Deep Work
+    description: Work habits that compound - focused sessions, learning and a weekly review.
+    image: /assets/blog/productivity-success.webp   # the page has no illustration of its own
+    category: productivity
+    goals: [be-more-productive]
+    priority: 65
+    difficulty: intermediate
+    daily_minutes: 60
+    reading_minutes: 7   # solution pages have no read_time; measured at the site's ~260 words a minute
+    related: [how-many-goals-should-i-set]
+    action_plan:
+      title: Protect your focus
+      description: Start with one focused block a day.
+      habits:
+        - { id: focus, target: 45, unit: minutes }
+        - { id: learn, target: 20, unit: minutes }
+        - { id: plan_the_week, frequency: weekly }
+      template: deep-work
+
+  - id: areas-of-life
+    path: /blog/areas-of-life/
+    enabled: true
+    title: Build a Balanced Life
+    description: Eight areas of life and one small habit for each.
+    category: personal-growth
+    goals: [grow-personally]
+    priority: 60
+    difficulty: beginner
+    daily_minutes: 30
+    related: [how-many-goals-should-i-set, what-habits-to-track]
+    action_plan:
+      title: One habit per area
+      description: Choose the area that needs attention first.
+      habits:
+        - { id: walk, target: 6000, unit: steps }
+        - { id: learn, target: 20, unit: minutes }
+        - { id: spend_quality_time }
+        - { id: do_finances, frequency: weekly }
+
+  - id: how-many-goals-should-i-set
+    path: /guides/how-many-goals-should-i-set/
+    enabled: true
+    title: Focus on What Matters
+    description: Why fewer goals work better, and how to choose the ones to keep.
+    category: personal-growth
+    goals: [be-more-productive, grow-personally]
+    priority: 55
+    difficulty: beginner
+    daily_minutes: 10
+    related: [productivity-at-work, areas-of-life]
+    action_plan:
+      title: Plan around your goals
+      description: A short weekly plan keeps a few goals in view.
+      habits:
+        - { id: plan_the_week, frequency: weekly }
+        - { id: plan_the_day }
+      template: the-priority-protocol
+
+  - id: how-long-to-build-a-habit
+    path: /blog/how-long-to-build-a-habit/
+    enabled: true
+    title: The Science of Consistency
+    description: What research says about how long a habit really takes to form.
+    category: habits
+    goals: [build-consistency]
+    priority: 50
+    difficulty: beginner
+    daily_minutes: 10
+    related: [how-to-build-habits-that-stick]
+    action_plan:
+      title: Start your first streak
+      description: Pick one habit and track it for the next few weeks.
+      habits:
+        - { id: read, target: 10, unit: pages }
+        - { id: walk, target: 4000, unit: steps }
+
+  - id: how-to-use-a-habit-tracker
+    path: /guides/how-to-use-a-habit-tracker/
+    enabled: true
+    title: Make Every Day Count
+    description: How to set up a tracker you'll keep using after the first week.
+    category: habits
+    goals: [build-consistency]
+    priority: 45
+    difficulty: beginner
+    daily_minutes: 10
+    related: [what-habits-to-track, how-to-start-a-daily-habit]
+    action_plan:
+      title: Set up your tracker
+      description: Start with two or three habits you can check off daily.
+      habits:
+        - { id: drink_some_water, target: 2, unit: liters }
+        - { id: meditate, target: 5, unit: minutes }
+        - { id: plan_the_day }
