@@ -420,6 +420,8 @@ p a:hover,
 li a:hover {
     color: var(--blue-dark);
 }
+/* .article a above beats .btn-primary; keep primary buttons inside articles white-on-blue (Dry January, wheel of life). */
+.article a.btn-primary, .article a.btn-primary:hover { color: #fff; }
 
 /* --- CHECK LIST ------------------------------------------------------------ */
 .check-list { display: flex; flex-direction: column; gap: 11px; margin: 20px 0; }

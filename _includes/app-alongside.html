@@ -9,6 +9,8 @@ with the rating line; per device in shared.css: iPhone/iPad see the App Store
 badge, computers the QR code, Android nothing (html.is-android).
 English by default; /xx/ pages use app_alongside from _data/i18n/<lang>.yml
 and their own storefront link.
+English pages can pass heading= and text= to swap the copy (the wheel of life
+is a one-off sheet, not a daily tracker).
 {%- endcomment -%}
 {%- assign i18n = site.data.i18n[page.lang] -%}
 {%- if i18n and i18n.app_alongside -%}
@@ -30,8 +32,8 @@ and their own storefront link.
 {%- else -%}
 <aside class="printable-next printable-next--before" aria-label="Try Productify">
     <div class="printable-next__copy">
-        <p class="printable-next__heading">Paper can’t remind you. Your iPhone can.</p>
-        <p class="printable-next__text">Keep your printed tracker. Productify reminds you at the time you choose, so today’s box doesn’t stay empty. The PDFs below stay free either way.</p>
+        <p class="printable-next__heading">{{ include.heading | default: "Paper can’t remind you. Your iPhone can." }}</p>
+        <p class="printable-next__text">{{ include.text | default: "Keep your printed tracker. Productify reminds you at the time you choose, so today’s box doesn’t stay empty. The PDFs below stay free either way." }}</p>
     </div>
     <div class="printable-next__actions">
         {% include qr-handoff.html qr="alongside" %}

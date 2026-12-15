@@ -2,7 +2,7 @@
 """Rebuild the printable PDFs: python3 _scripts/build_printables.py.
 
 Builds the monthly and weekly habit trackers, the 30-day trackers and the
-year-in-pixels sheet, in A4 and US Letter, then the dated edition for
+year-in-pixels sheet and the wheel of life, in A4 and US Letter, then the dated edition for
 DATED_YEAR (12 dated monthly sheets and a dated year in pixels), then the
 localized editions (printables_l10n.py). Each October, bump DATED_YEAR and
 update the two guide pages that link the dated files. Each PDF footer links back to the
@@ -10,6 +10,7 @@ page that offers it. Requires reportlab and pypdf for authoring only; the
 deployed site is static.
 """
 import calendar
+import math
 from pathlib import Path
 
 from reportlab.lib import colors
@@ -48,6 +49,7 @@ PRINTABLE_PATH = '/guides/habit-tracker-printable/'
 THIRTY_DAY_PATH = '/guides/30-day-habit-tracker/'
 PIXELS_PATH = '/guides/year-in-pixels/'
 DRY_PATH = '/guides/dry-january-tracker/'
+WHEEL_PATH = '/guides/wheel-of-life/'
 MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC']
 MONTH_LENGTHS = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
 DATED_YEAR = 2027
@@ -61,7 +63,7 @@ WEEKEND_HEAD = colors.HexColor('#E3E7F0')
 # Bottom-right QR to the App Store, tagged per sheet and language (App Store Connect campaigns).
 QR = 68  # about 2.4 cm, so it scans from a home print
 APP_CT = {'habit-tracker-printable': 'printable', '30-day-habit-tracker': '30day', 'year-in-pixels': 'pixels',
-          'dry-january-tracker': 'dryjan'}
+          'dry-january-tracker': 'dryjan', 'wheel-of-life': 'wheel'}
 
 
 def app_qr(c, width, path, size_label, line):
@@ -82,11 +84,12 @@ def app_qr(c, width, path, size_label, line):
     c.drawString(36, 15, size_label)
 
 
-def header(c, width, height, title, subtitle, size_label, path=PRINTABLE_PATH):
+def header(c, width, height, title, subtitle, size_label, path=PRINTABLE_PATH,
+           app_line='Scan for a free daily reminder to fill this in'):
     text(c, 36, height - 35, 'PRODUCTIFY  /  MAKE ROOM FOR ONE HABIT', 9, True, BLUE)
     text(c, 36, height - 72, title, 29, True)
     text(c, 36, height - 94, subtitle, 10, color=MUTED)
-    app_qr(c, width, path, size_label, 'Scan for a free daily reminder to fill this in')
+    app_qr(c, width, path, size_label, app_line)
     label = 'productifyapp.org' + path
     text(c, 36, 27, label, 8, color=MUTED)
     link_width = c.stringWidth(label, FONTS['regular'], 8)
@@ -433,6 +436,66 @@ def monthly_dated(c, width, height, size_label, year, month, start):
     rule(c, width / 2 + 12, bottom - 87, width / 2 - 48)
 
 
+# Same 8 areas, in the same order, as /blog/areas-of-life/.
+WHEEL_AREAS = [('Health', 'and fitness'), ('Relationships', 'and social life'), ('Career', 'and work'), ('Finances', ''),
+               ('Personal growth', 'and learning'), ('Creativity', 'and hobbies'), ('Environment', 'and home'),
+               ('Mental and', 'spiritual wellbeing')]
+
+
+def wheel_of_life(c, width, height, size_label, areas=WHEEL_AREAS):
+    """Eight slices with rings 1 to 10, then lines for the one area and habit to work on. areas=None: blank labels."""
+    title = 'Wheel of life' if areas else 'Wheel of life (blank)'
+    subtitle = ('Score each area from 1 to 10, shade each slice up to its score, then pick one area to lift.' if areas
+                else 'Write your own eight areas around the wheel, then score and shade them.')
+    header(c, width, height, title, subtitle, size_label + ' / portrait', WHEEL_PATH,
+           'Scan for a free daily reminder for your one habit')
+    text(c, 36, height - 126, 'DATE', 8, True, MUTED)
+    rule(c, 66, height - 129, 150)
+    text(c, width / 2 + 12, height - 126, 'NEXT CHECK-IN', 8, True, MUTED)
+    rule(c, width / 2 + 82, height - 129, width / 2 - 118)
+
+    r = min(175, (height - 450) / 2)  # as large as the page allows; labels need ~90pt each side
+    cx, cy = width / 2, height - 186 - r
+    c.setStrokeColor(LINE)
+    c.setLineWidth(0.5)
+    for ring in range(1, 10):
+        c.circle(cx, cy, r * ring / 10, stroke=1, fill=0)
+    for i in range(8):
+        a = math.radians(90 - 45 * i)
+        c.line(cx, cy, cx + r * math.cos(a), cy + r * math.sin(a))
+    c.setStrokeColor(INK)
+    c.setLineWidth(1)
+    c.circle(cx, cy, r, stroke=1, fill=0)
+    c.setLineWidth(0.5)
+    c.setFillColor(MUTED)
+    c.setFont(FONTS['regular'], 6.5)
+    for ring in range(1, 11):
+        c.drawString(cx + 3, cy + r * ring / 10 - 8, str(ring))
+
+    for i in range(8):
+        a = math.radians(67.5 - 45 * i)  # middle of slice i, clockwise from the top
+        x, y = cx + (r + 12) * math.cos(a), cy + (r + 12) * math.sin(a)
+        right = math.cos(a) > 0
+        if not areas:
+            y = y if math.sin(a) > 0 else y - 12
+            rule(c, x if right else x - 80, y, 80)
+            continue
+        rows = [(areas[i][0], True, 9)] + ([(areas[i][1], False, 8)] if areas[i][1] else [])
+        for k, (value, bold, size) in enumerate(rows):
+            base = y + 10 * (len(rows) - 1 - k) if math.sin(a) > 0 else y - 8 - 10 * k
+            c.setFillColor(INK if bold else MUTED)
+            c.setFont(FONTS['bold'] if bold else FONTS['regular'], size)
+            (c.drawString if right else c.drawRightString)(x, base, value)
+
+    y = cy - r - 52
+    for label in ['LOWEST AREA AND ITS SCORE', 'ONE SMALL HABIT FOR IT', 'WHEN AND WHERE I WILL DO IT']:
+        text(c, 36, y, label, 8, True, MUTED)
+        rule(c, 200, y - 3, width - 236)
+        y -= 28
+    text(c, 36, y - 6, 'HOW TO SCORE  1 = far from where I want it    10 = right where I want it    Shade from the center out',
+         9, color=MUTED)
+
+
 def check(path, pagesize, url_path, required_text):
     """Check the file users will actually download, including page dimensions."""
     pdf = PdfReader(path)
@@ -501,6 +564,21 @@ def build_dated(year=DATED_YEAR):
 
     assert len(generated) == 6
     print(f'Built and checked {len(generated)} dated {year} PDFs:', ', '.join(generated))
+
+
+def build_wheel():
+    """Wheel of life: a labelled page and a blank page in one PDF, A4 and US Letter."""
+    for size_name, size in [('a4', A4), ('letter', letter)]:
+        path = OUTPUT / f'wheel-of-life-{size_name}.pdf'
+        c = new_canvas(path, size, f'Productify wheel of life - {size_name.upper()}',
+                       'Free printable wheel of life for personal use')
+        for areas in (WHEEL_AREAS, None):
+            wheel_of_life(c, *size, size_name.upper(), areas)
+            c.showPage()
+        c.save()
+        check_pages(path, size, WHEEL_PATH, [['Wheel of life', 'Finances', 'ONE SMALL HABIT FOR IT'],
+                                             ['Wheel of life (blank)', 'ONE SMALL HABIT FOR IT']])
+    print('Built and checked 2 wheel of life PDFs')
 
 
 def new_canvas(path, pagesize, title, subject):
@@ -572,6 +650,7 @@ def build():
     assert len(generated) == 14
     print(f'Built and checked {len(generated)} one-page PDFs:', ', '.join(generated))
 
+    build_wheel()
     build_dated()
 
     # German, French, Japanese and Korean editions for the /xx/tools/ pages.
