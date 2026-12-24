@@ -90,7 +90,7 @@ matching the hand-written ones.
             </aside>
             {%- endif %}
             {%- if page.cover_alt and page.image %}
-            <img class="article-cover" src="{{ page.image }}"
+            <img class="article-cover" src="{{ page.cover_image | default: page.image }}"
                  {% if page.image_small %}srcset="{{ page.image_small }} 720w, {{ page.image }} 1200w" sizes="(max-width: 828px) calc(100vw - 48px), 780px"{% endif %}
                  width="1200" height="800" loading="lazy" decoding="async"
                  alt="{{ page.cover_alt | escape }}">
