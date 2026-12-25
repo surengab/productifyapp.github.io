@@ -4,7 +4,8 @@ them: tools, download, pricing, blog). A page with `hero` front matter is a loca
 _includes/localized-landing.html; any other page renders its own content.
 Shared strings (navbar, drawer, footer, CTAs) come from _data/i18n/<lang>.yml.
 CTAs link the local App Store storefront directly (data-direct), and the
-English download handoff and popup/sticky prompts are left out.
+English download handoff and sticky prompt are left out. The iPhone popup shows
+only on pages that set `download_popup` in their front matter.
 {%- endcomment -%}
 <!DOCTYPE html>
 <html lang="{{ page.lang }}">
@@ -83,7 +84,7 @@ English download handoff and popup/sticky prompts are left out.
     </div>
 </footer>
 
-{% include scripts.html %}
+{% if page.download_popup %}{% include download-popup.html %}{% endif %}{% include scripts.html %}
 <script>
 document.addEventListener('click', function (event) {
     var link = event.target.closest('a[data-printable]');

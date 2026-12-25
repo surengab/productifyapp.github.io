@@ -75,3 +75,15 @@ printable_next:
   text: "Productifyが決めた時間にお知らせするので、今日のマスを書き忘れません。紙はそのまま、思い出すのはiPhoneにおまかせください。"
   qr_title: "パソコンでご覧の方へ"
   qr_text: "iPhoneのカメラでこのコードを読み取ると、App StoreのProductifyページが開きます。"
+# iPhone download popup (_includes/download-popup.html), only on pages with
+# `download_popup` in their front matter.
+popup:
+  days: "月,火,水,木,金,土,日"
+  eyebrow: "Productifyで小さな一歩から"
+  heading: "習慣をひとつ、<br>今日から。"
+  text: "気になる習慣を1つ登録すれば、決めた時間にお知らせします。"
+  store_label: "App StoreでProductifyをダウンロード"
+  free: "5つの習慣まで無料"
+  no_account: "アカウント登録不要"
+  later: "あとで"
+  close: "ダウンロードの案内を閉じる"
