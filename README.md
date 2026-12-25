@@ -114,8 +114,8 @@ front matter, as `_blog/areas-of-life.html` does:
 ```yaml
 download_popup:
   style: featured     # the same popup with a week of check-ins
-  scroll_percent: 10  # opens once the reader has scrolled 10% of the page
-  repeat_days: 2      # at most once every 2 days (other pages: 7)
+  scroll_percent: 18  # opens once the reader has scrolled 18% of the page
+  repeat_days: 7      # at most once every 7 days, the default
   campaign: areas_of_life_large_v2   # GA campaign for this page's popup events
 ```
 
