@@ -1,6 +1,6 @@
 ---
 lastmod_fallback: '2026-08-27'
-last_modified: '2026-09-09'
+last_modified: '2026-12-26'
 layout: page
 title: 'Habit Tracking App for Daily and Weekly Routines'
 seo_title: 'Habit Tracking App: Reminders & Goals | Productify'
@@ -10,6 +10,13 @@ priority: 0.9
 og_description: 'Set a schedule, log what you did, and review your progress. Productify combines reminders, measurable goals, and habit history on iPhone.'
 extra_css: |-
   h2[id] { scroll-margin-top: 92px; }
+  .fact-table-wrap { overflow-x: auto; margin: 24px 0 0; border: 1px solid var(--border); border-radius: 14px; background: #fff; }
+  .fact-table { width: 100%; border-collapse: collapse; font-size: .98rem; }
+  .fact-table th, .fact-table td { padding: 13px 18px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); line-height: 1.6; }
+  .fact-table tr:last-child th, .fact-table tr:last-child td { border-bottom: 0; }
+  .fact-table th { width: 30%; font-weight: 600; color: var(--ink); background: var(--bg-alt); white-space: nowrap; }
+  .fact-table td { color: var(--ink-2); }
+  @media (max-width: 600px) { .fact-table { font-size: .92rem; } .fact-table th { width: 30%; white-space: normal; padding: 11px 12px; } .fact-table td { padding: 11px 12px; } }
 breadcrumbs:
 - label: Home
   href: /
@@ -130,6 +137,30 @@ faq:
         <h3>Check in from iPhone or Apple Watch</h3>
         <p>Productify includes an Apple Watch companion, Home Screen widgets, and Live Activities. Its workflow is built around Apple devices; there is currently no Android or browser version.</p>
         <p>Your habits stay on your device by default. Optional sharing and AI features involve additional data processing; see the <a href="/privacy.html">privacy policy</a> for those details.</p>
+    </div></div>
+</section>
+
+<section class="section" aria-labelledby="glance-heading">
+    <div class="container"><div class="article">
+        <div class="eyebrow">The short version</div>
+        <h2 id="glance-heading">Productify at a glance</h2>
+        <p>The facts people check before they install a habit tracker, in one place.</p>
+        <div class="fact-table-wrap">
+        <table class="fact-table" aria-label="Productify habit tracker at a glance">
+          <tbody>
+            <tr><th scope="row">Platforms</th><td>iPhone and Apple Watch, with Home Screen and Lock Screen widgets and Live Activities. iOS 17.2 or later. No Mac, Android or web version.</td></tr>
+            <tr><th scope="row">Logging</th><td>One tap on the home screen, from a widget or from the watch. Walking, running, cycling and water can complete automatically through Apple Health (optional).</td></tr>
+            <tr><th scope="row">Streaks</th><td>Current and best streak per habit, plus perfect days. A missed day resets the streak; a day you mark as skipped does not.</td></tr>
+            <tr><th scope="row">Reminders</th><td>Per‑habit reminders at the times you choose, plus morning, afternoon and evening slots.</td></tr>
+            <tr><th scope="row">Goals</th><td>Yes/no habits or measurable goals: quantity, minutes, distance or steps, daily, weekly or monthly.</td></tr>
+            <tr><th scope="row">Export</th><td>CSV export of all your data from Settings › Data, and a shareable progress image.</td></tr>
+            <tr><th scope="row">Privacy</th><td>No account. Habits, mood entries and diary pages are stored on your iPhone, with an optional Face ID / Touch ID lock.</td></tr>
+            <tr><th scope="row">Price</th><td>Free for 5 habits, with no trial clock. Premium from $19.99 a year (US App Store). <a href="/pricing/">See pricing</a>.</td></tr>
+            <tr><th scope="row">Languages</th><td>11, including English, German, French, Japanese and Korean.</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p style="margin-top: 14px; font-size: .95rem;">Writing about Productify? The <a href="/press/">press kit</a> has the full fact sheet, logo and screenshots.</p>
     </div></div>
 </section>
 
