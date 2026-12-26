@@ -106,6 +106,10 @@ sass:
 # has no such plugin and copies them verbatim, so once Settings -> Pages ->
 # Source is "GitHub Actions" these exclusion lines can be deleted to restore the
 # /index.md URLs.
+# Dot-directories are skipped unless listed: Universal Links need /.well-known/apple-app-site-association.
+include:
+  - .well-known
+
 exclude:
   - index.md
   - blog/index.md
