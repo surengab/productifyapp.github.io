@@ -119,6 +119,11 @@ download_popup:
   campaign: areas_of_life_large_v2   # GA campaign for this page's popup events
 ```
 
+The printable pages (EN, JA, DE and the German tools hub) use the featured popup
+with `scroll_percent` set just past the last PDF button, so it never covers the
+downloads; it also waits while a `.printable-next` app offer is on screen. German
+and Japanese text is in `_data/i18n/<lang>.yml` (`popup:`).
+
 Add `?preview-popup` to any URL to open the popup immediately.
 
 Safari on iPhone and iPad also shows Apple's Smart App Banner (`apple-itunes-app`

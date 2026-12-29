@@ -70,6 +70,17 @@ footer:
 app_alongside:
   heading: "Papier erinnert dich nicht. Dein iPhone schon."
   text: "Behalte deinen ausgedruckten Tracker. Productify erinnert dich zur gewählten Zeit, damit das heutige Kästchen nicht leer bleibt. Die PDFs unten bleiben trotzdem gratis."
+# iPhone download popup (_includes/download-popup.html) on pages that set download_popup.
+popup:
+  days: "Mo,Di,Mi,Do,Fr,Sa,So"
+  eyebrow: "Ein kleiner Schritt nach dem anderen"
+  heading: "Starte heute<br>eine Gewohnheit."
+  text: "Such dir eine kleine Handlung aus. Productify hilft dir, morgen weiterzumachen."
+  store_label: "Productify im App Store laden"
+  free: "5 Gewohnheiten kostenlos"
+  no_account: "Ohne Konto"
+  later: "Vielleicht später"
+  close: "Download-Hinweis schließen"
 printable_next:
   heading: "Ausgedruckt? Lass dich ans Ausfüllen erinnern."
   text: "Productify erinnert dich zur gewählten Zeit, damit das heutige Kästchen nicht leer bleibt. Das Blatt bleibt, dein iPhone übernimmt das Erinnern."

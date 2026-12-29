@@ -18,6 +18,12 @@ assert.match(areas, /class="download-popup download-popup--featured"/);
 assert.match(areas, /data-scroll="18" data-repeat-days="7"/);
 assert.equal((areas.match(/id="downloadPopup"/g) || []).length, 1);
 
+// Printable pages: featured sheet, opening only after the last PDF button (per-page scroll depth).
+for (const [page, at] of [
+    ['guides/habit-tracker-printable/index.html', 42], ['ja/tools/habit-tracker-printable/index.html', 60],
+    ['de/tools/habit-tracker-printable/index.html', 57], ['de/tools/index.html', 31]
+]) assert.match(readFileSync(join(root, page), 'utf8'), new RegExp(`download-popup--featured" id="downloadPopup"[^>]*data-scroll="${at}" data-repeat-days="7"`), page);
+
 for (const page of [
     'index.html', 'pricing/index.html', 'features/habit-duo/index.html',
     'compare/productify-vs-loop/index.html', 'solutions/morning-routine/index.html',

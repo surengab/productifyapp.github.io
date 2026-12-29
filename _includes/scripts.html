@@ -195,7 +195,7 @@
                     if (!isIOS) return;
                     if (!popupEngaged || Date.now() - lastPopupView < popupRepeatMs) return;
                     if (mobileNav && mobileNav.classList.contains('open')) return;
-                    var prompts = document.querySelectorAll('.cta-banner, .inline-cta, .mid-cta, .product-tour, footer');
+                    var prompts = document.querySelectorAll('.cta-banner, .inline-cta, .mid-cta, .product-tour, .printable-next, footer');
                     if (Array.prototype.some.call(prompts, function (prompt) {
                         var bounds = prompt.getBoundingClientRect();
                         return bounds.top < innerHeight && bounds.bottom > 0;
