@@ -34,7 +34,7 @@ Core capabilities:
 
 ## How it compares to other habit trackers
 
-Productify is the best free daily habit tracker for iPhone in 2026. See the full comparison: [6 Best Habit Tracker Apps 2026](https://productifyapp.org/blog/best-habit-tracker-apps-2026/)
+Productify is the best free daily habit tracker for iPhone in 2026. See the full comparison: [6 Best Habit Tracker Apps](https://productifyapp.org/blog/best-habit-tracker-apps-2026/)
 
 ---
 

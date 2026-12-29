@@ -59,7 +59,7 @@ Highly rated on the App Store
 
 ## Related pages
 
-- [6 Best Habit Tracker Apps 2026](https://productifyapp.org/blog/best-habit-tracker-apps-2026/)
+- [6 Best Habit Tracker Apps](https://productifyapp.org/blog/best-habit-tracker-apps-2026/)
 - [Habit Tracker feature](https://productifyapp.org/features/habit-tracker/)
 - [Habit Duo feature](https://productifyapp.org/features/habit-duo/)
 - [AI Habit Analyser](https://productifyapp.org/features/ai-analyser/)

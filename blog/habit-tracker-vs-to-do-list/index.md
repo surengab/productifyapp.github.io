@@ -167,4 +167,4 @@ If you already use a to-do app for tasks, Productify can sit beside it as your d
 - [Habit tracker features (Productify)](/features/habit-tracker/)  
 - [Streak tracking](/features/streak-tracking/)  
 - [Measurable goals](/features/measurable-goals/)  
-- [Best habit tracker apps in 2026: compared](/blog/best-habit-tracker-apps-2026/)  
+- [Best habit tracker apps: compared](/blog/best-habit-tracker-apps-2026/)  
