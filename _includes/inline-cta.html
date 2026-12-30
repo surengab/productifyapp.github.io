@@ -2,7 +2,18 @@
 Contextual article prompt; placement and copy come from inline_cta front matter.
 The shared script keeps iOS downloads direct and routes other devices to the
 /download/ handoff page. Keep optional editorial links subordinate to download.
+Localized articles include this file directly before an <h2>; their text is the
+page's own cta.lead and the button comes from _data/i18n/<lang>.yml.
 {%- endcomment -%}
+{%- assign i18n = site.data.i18n[page.lang] -%}
+{%- if i18n -%}
+<aside class="inline-cta" aria-label="Productify">
+    <p class="inline-cta__text">{{ page.cta.lead }}</p>
+    <div class="inline-cta__actions">
+        <a href="{{ i18n.appstore_url }}" class="download-button" data-cta="inline" data-direct>{{ i18n.ui.download }} <span aria-hidden="true">→</span></a>
+    </div>
+</aside>
+{%- else -%}
 <aside class="inline-cta" aria-label="Try Productify">
     <p class="inline-cta__text">{{ page.inline_cta.text }}</p>
     <div class="inline-cta__actions">
@@ -16,3 +27,4 @@ The shared script keeps iOS downloads direct and routes other devices to the
     </div>
     {% include qr-handoff.html qr="inline" %}
 </aside>
+{%- endif -%}

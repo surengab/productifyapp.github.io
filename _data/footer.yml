@@ -8,6 +8,7 @@ features:
   links:
     - { href: /features/habit-tracker/,    label: "Habit Tracker" }
     - { href: /features/habit-duo/,        label: "Habit Duo" }
+    - { href: /features/challenges/,       label: "Challenges" }
     - { href: /features/ai-analyser/,      label: "AI Habit Analyser" }
     - { href: /features/habit-templates/,  label: "Habit Templates" }
     - { href: /features/measurable-goals/, label: "Measurable Goals" }

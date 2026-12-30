@@ -4,9 +4,11 @@
 dropdowns:
   - label: Features
     mobile_label: Features
+    min_width: 340px
     items:
       - { href: /features/habit-tracker/,   icon: circle-check, title: "Habit Tracker",     blurb: "Track daily habits with clarity",  mobile: "Habit Tracker" }
       - { href: /features/habit-duo/,       icon: users, title: "Habit Duo",         blurb: "Build one habit with a friend",    mobile: "Habit Duo" }
+      - { href: /features/challenges/,      icon: trophy, title: "Challenges",       blurb: "3 to 90 days with your friends",   mobile: "Challenges" }
       - { href: /features/ai-analyser/,     icon: sparkles, title: "AI Habit Analyser", blurb: "Personalized pattern insights",    mobile: "AI Habit Analyser" }
       - { href: /features/habit-templates/, icon: layers, title: "Habit Templates",   blurb: "Start in seconds, not hours",      mobile: "Templates" }
       - { href: /features/measurable-goals/,icon: target, title: "Measurable Goals",  blurb: "Clear targets, less friction", mobile: "Measurable Goals" }
