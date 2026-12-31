@@ -1,0 +1,178 @@
+---
+# Facts checked against the app source (v5.35.7: MoodTrackingViewController, MoodDataManager,
+# MenuViewController, ScheduleNotification) on 31 Dec 2026:
+# - Choosing a face in the evening reminder saves it, with no Pro check: free.
+# - Settings > Personal > Mood Tracking > View Mood Chart opens the paywall on the free plan: Pro.
+#   If you make the chart free, change: the "How to check in" and "What Pro adds" sections, the
+#   table, the first FAQ answer, pricing.html and press.html.
+# - Four faces, one note a day (500 characters), several check-ins a day, up to one year back.
+# - Not in the app: a year grid for moods, and any calculation that links moods to habits.
+# The two pictures are drawings of the mood screen (Paper theme) with example entries.
+# Swap them for real screenshots when you have them, and then remove the .mood-note line.
+layout: page
+last_modified: '2026-12-31'
+title: Mood Tracking - A Daily Check-In Next to Your Habits | Productify
+seo_title: 'Habit and Mood Tracker App for iPhone | Productify'
+description: 'Log your mood each evening with one of four faces, in the same iPhone app as your habits. See how it works, what is free and what needs Pro.'
+changefreq: monthly
+priority: 0.9
+image: /assets/social/mood-tracking.webp
+og_description: 'Once a day, Productify asks how your day was. Pick one of four faces, and look back at your moods and habits in the same app.'
+robots: index, follow
+breadcrumbs:
+- label: Home
+  href: /
+- label: Features
+  href: /#features
+- label: Mood Tracking
+  item: /features/mood-tracking/
+footer_col:
+  title: Look back at your days
+  links:
+  - href: /guides/year-in-pixels/
+    label: Year in Pixels Printable
+  - href: /features/diary/
+    label: Diary
+  - href: /blog/end-of-day-reflection-questions/
+    label: End-of-Day Questions
+  - href: /solutions/evening-routine/
+    label: Build an Evening Routine
+faq:
+- q: Is the mood tracker free?
+  a: '<p>The evening check-in is free: choose a face in the reminder and your mood is saved. The mood screen in Settings, with notes and the chart, is part of Pro. See <a href="/pricing/">what''s in Free and Pro</a>.</p>'
+- q: Can I log my mood more than once a day?
+  a: '<p>Yes, on the mood screen. Each check-in has its own time, and the chart shows one dot for the day, at the day''s average.</p>'
+- q: Can I add a day I missed?
+  a: '<p>Yes. On the mood screen, change the date and time, then pick a face. You can go back up to a year.</p>'
+- q: Does it tell me which habits improve my mood?
+  a: '<p>No. Productify shows your moods and your habits, but it does not calculate a link between them. You can compare the two yourself; the steps are <a href="#look-back">further up this page</a>.</p>'
+- q: Can I change the time of the reminder, or turn it off?
+  a: '<p>Yes. Go to Settings, tap Mood Tracking and choose Set Reminder Time. It is 8:00 PM until you change it. The switch in the same row turns the reminder off.</p>'
+- q: Where are my moods stored?
+  a: '<p>On your iPhone, with no account. They are not shown to your Habit Duo partner or to the friends in a Challenge.</p>'
+cta:
+  eyebrow: Mood tracking
+  heading: So, how was today?
+  lead: 'Get Productify, switch on the evening check-in and answer with one face. Your habits are in the same app.'
+  link_href: /guides/year-in-pixels/
+  link_label: Prefer paper? Print Year in Pixels →
+  meta_prefix: 'Free to download, no sign-up.'
+  meta_pricing_label: Compare Free and Pro
+extra_jsonld:
+- |-
+  {
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          "name": "Habit and Mood Tracker App for iPhone",
+          "description": "Log your mood each evening with one of four faces, in the same iPhone app as your habits. See how it works, what is free and what needs Pro.",
+          "url": "https://productifyapp.org/features/mood-tracking/",
+          "inLanguage": "en",
+          "dateModified": "2026-12-31",
+          "primaryImageOfPage": "https://productifyapp.org/assets/productify-mood-check-in.webp",
+          "isPartOf": { "@type": "WebSite", "name": "Productify", "url": "https://productifyapp.org/" },
+          "about": { "@type": "SoftwareApplication", "name": "Productify - Habit Tracker", "operatingSystem": "iOS", "applicationCategory": "LifestyleApplication" }
+      }
+extra_css: |-
+  .mood-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; max-width: 820px; margin: 0 auto; }
+  .feature-shot .mood-shots img { max-width: 100%; }
+  .mood-note { margin: 24px auto 0; text-align: center; font-size: .82rem; color: var(--ink-muted); }
+  @media (max-width: 700px) { .mood-shots { grid-template-columns: 1fr; } }
+  .article .mood-steps { list-style: decimal; padding-left: 24px; margin: 16px 0 24px; }
+  .article .mood-steps li { color: var(--ink-2); line-height: 1.7; margin-bottom: 8px; padding-left: 4px; }
+  .mood-compare table { min-width: 0; }
+  .mood-compare th[scope="row"] { font-weight: 600; color: var(--ink); }
+  @media (max-width: 480px) { .mood-compare th, .mood-compare td { padding: 12px 10px; } }
+  .article h2[id] { scroll-margin-top: 92px; }
+---
+
+<!-- PAGE HERO -->
+<section class="page-hero" aria-labelledby="page-hero-heading">
+    <div class="container">
+        <div class="page-hero__inner">
+            <div class="eyebrow">Feature · Mood tracking</div>
+            <h1 id="page-hero-heading">
+                A mood tracker <span>next to your habits</span>
+            </h1>
+            <p class="lead">
+                Once a day, Productify asks how your day was. Pick one of four faces and you are done. Your habits are in the same app, so you can look back at both.
+            </p>
+            <a href="https://apps.apple.com/us/app/habit-tracker-productify/id1389900237"
+               class="appstore-badge-link" data-cta="hero" aria-label="Download Productify free on the App Store">
+                <img src="/appstore_badge.svg" alt="Download on the App Store" class="appstore-badge" width="160" height="47">
+            </a>
+            <p style="margin-top: 12px; font-size: .8rem; color: var(--ink-faint);">Free to download · iOS 17+ · No sign-up</p>
+        </div>
+    </div>
+</section>
+
+<!-- PICTURES -->
+<section class="section feature-shot" aria-label="The mood screen">
+    <div class="container">
+        <div class="mood-shots">
+            <figure>
+                <img src="/assets/productify-mood-check-in.webp" alt="The question How are you feeling? with four hand-drawn faces, Not great, Okay, Good and Great. Good is selected, with a short note and a time below"
+                     width="900" height="687" loading="lazy" decoding="async">
+                <figcaption>A check-in: one of four faces, with a note and a time if you want them.</figcaption>
+            </figure>
+            <figure>
+                <img src="/assets/productify-mood-chart.webp" alt="A mood chart for the last 7 days with one colored dot a day, and below it the average mood, days in a row and number of check-ins"
+                     width="900" height="763" loading="lazy" decoding="async">
+                <figcaption>The chart: one dot a day, for 7 days, 30 days or all time.</figcaption>
+            </figure>
+        </div>
+        <p class="mood-note">Drawings of the app’s mood screen, with example entries.</p>
+    </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<section class="section section--alt" aria-labelledby="how">
+    <div class="container">
+        <div class="article">
+            <h2 id="how">How to check in each evening</h2>
+            <ol class="mood-steps">
+                <li><strong>Switch it on.</strong> Open Settings in Productify and turn on <strong>Mood Tracking</strong>. Notifications need to be allowed for Productify.</li>
+                <li><strong>Pick your time.</strong> The reminder comes at 8:00 PM. Tap the row and choose <strong>Set Reminder Time</strong> to move it.</li>
+                <li><strong>Press and hold the reminder</strong> when it arrives, then choose Great, Good, Okay or Not great.</li>
+            </ol>
+            <p>Your mood is saved with the date and time. This part is free.</p>
+
+            <h2 id="pro">What Pro adds</h2>
+            <p>With Pro, you can open the mood screen from Settings at any time. It gives you:</p>
+            <ul class="check-list">
+                <li><span><strong>A chart</strong> with one dot a day, for the last 7 days, the last 30 days or since your first check-in</span></li>
+                <li><span><strong>A note for each day</strong>, so you remember why it was good or hard</span></li>
+                <li><span><strong>More check-ins</strong>, for a second mood on the same day or a day you missed</span></li>
+                <li><span><strong>Three numbers</strong>: your average mood, days in a row and total check-ins</span></li>
+            </ul>
+            <p>Choose “Not great” there and it suggests five small things to try, such as a few slow breaths, a 5-minute walk or a message to someone you trust. A mood record is not a diagnosis, though. If you feel low for weeks, talk to a doctor.</p>
+
+            <h2 id="look-back">How to compare your moods with your habits</h2>
+            <p>Productify does not work out which habit gave you a good day. It keeps both records in one app, and a short look once a month is enough:</p>
+            <ol class="mood-steps">
+                <li><strong>Open the 30-day mood chart</strong> and find your two or three lowest days.</li>
+                <li><strong>Open Progress</strong> and look at the same days. It shows which habits you completed, missed or skipped.</li>
+                <li><strong>Do the same for your best days.</strong> Look for something that is there on most of them, such as a walk or an early night.</li>
+                <li><strong>Test one thing.</strong> Keep that habit for two weeks and see if the dots move.</li>
+            </ol>
+            <p>Be careful with the answer. A missed walk can cause a bad day, but a bad day can also be the reason you missed the walk.</p>
+
+            <h2 id="paper">Year in Pixels or the app?</h2>
+            <div class="editorial-table mood-compare" role="region" aria-label="Year in Pixels compared with mood tracking in Productify" tabindex="0">
+                <table>
+                    <thead><tr><td></td><th scope="col"><a href="/guides/year-in-pixels/">Year in Pixels</a></th><th scope="col">Productify</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">Each day</th><td>Color one square</td><td>Pick one of four faces</td></tr>
+                        <tr><th scope="row">Reminder</th><td>None</td><td>Every evening, at your time</td></tr>
+                        <tr><th scope="row">What you see</th><td>The whole year as a grid of colors</td><td>A line of dots over time</td></tr>
+                        <tr><th scope="row">Price</th><td>Free PDF</td><td>Check-in free, chart with Pro</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>The app has no year grid for moods, so print the sheet if that is the part you love. The two also work together: let the reminder ask, then color your square.</p>
+            <p>Want to write more than a line? The <a href="/features/diary/">Diary</a> gives every day its own page, and it is free.</p>
+
+            <h2 id="faq">Questions about mood tracking</h2>
+            {% include faq.html %}
+        </div>
+    </div>
+</section>

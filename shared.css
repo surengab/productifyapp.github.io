@@ -210,6 +210,8 @@ h3 {
     padding: 10px 12px; border-radius: 8px;
     transition: background .15s; color: inherit;
 }
+/* Short laptop windows: keeps the last of the nine Features links on screen. */
+@media (max-height: 700px) { .nav-dropdown__item { padding: 5px 12px; } }
 .nav-dropdown__item:hover { background: var(--bg-alt); }
 .nav-dropdown__item-icon {
     width: 32px; height: 32px; border-radius: 8px;

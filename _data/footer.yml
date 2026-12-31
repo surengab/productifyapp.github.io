@@ -14,6 +14,7 @@ features:
     - { href: /features/measurable-goals/, label: "Measurable Goals" }
     - { href: /features/streak-tracking/,  label: "Streak Tracking" }
     - { href: /features/diary/,            label: "Diary" }
+    - { href: /features/mood-tracking/,    label: "Mood Tracking" }
 
 # Default third column, used when a page does not set `footer_col`.
 contextual:
