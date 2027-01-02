@@ -104,6 +104,10 @@
                 else { dd.classList.remove('open'); this.setAttribute('aria-expanded', 'false'); }
             });
         });
+        // A challenge invite link (/c/<code>, shown by 404.html) carries a private
+        // code. Report every invite as /c/ so the code stays out of Analytics and
+        // all invites share one App Store campaign (invite-c).
+        var PAGE_PATH = location.pathname.replace(/^\/c\/.*$/, '/c/');
         var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
                     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
         document.documentElement.classList.toggle('is-ios', isIOS);
@@ -186,7 +190,7 @@
             function popupEvent(name) {
                 if (typeof window.gtag === 'function') gtag('event', name, {
                     campaign: downloadPopup.getAttribute('data-campaign') || 'sitewide_mobile_download_v1',
-                    page_path: location.pathname
+                    page_path: PAGE_PATH
                 });
             }
             function maybeShowPopup() {
@@ -293,7 +297,7 @@
                 host.insertAdjacentElement('afterend', printableNext);
                 printableNext.hidden = false;
                 if (typeof window.gtag === 'function') {
-                    gtag('event', 'printable_next_view', { page_path: location.pathname });
+                    gtag('event', 'printable_next_view', { page_path: PAGE_PATH });
                 }
                 // The PDF opened in a new tab; when the reader comes back, bring
                 // the offer into view if it sits below (or above) the screen.
@@ -317,7 +321,7 @@
         // Apple caps ct at 40 characters. Without a token the links stay plain.
         var CAMPAIGN_PT = {{ site.appstore_pt | jsonify }};
         if (CAMPAIGN_PT) {
-            var pageToken = location.pathname.replace(/^\/|\/$/g, '')
+            var pageToken = PAGE_PATH.replace(/^\/|\/$/g, '')
                 .replace(/^(blog|guides|features|compare|solutions|tools)\//, function (m, s) { return s.charAt(0) + '/'; })
                 .replace(/\//g, '-') || 'home';
             document.querySelectorAll('a[href*="apps.apple.com"]').forEach(function (a) {
@@ -375,7 +379,7 @@
                       ourStore ? 'download_click' : 'competitor_store_click';
             gtag('event', evt, {
                 cta_location: ctaLocation(a),
-                page_path: location.pathname,
+                page_path: PAGE_PATH,
                 link_url: target
             });
         }, true);

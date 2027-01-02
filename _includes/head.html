@@ -83,6 +83,6 @@ page that needs its own webfont. Raw HTML, emitted verbatim.
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', '{{ site.ga_id }}');
+    gtag('config', '{{ site.ga_id }}'{% if page.ga_page_override %}, window.gaPageOverride || {}{% endif %});
 </script>
 {%- endif %}

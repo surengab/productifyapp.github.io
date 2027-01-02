@@ -150,3 +150,17 @@ node _scripts/check_cta.cjs http://127.0.0.1:8768
 Set `CHROME_PATH` to an installed Chrome executable if needed. The check blocks
 external traffic and covers desktop, iPhone, Android, disabled JavaScript, and
 blocked session storage. `CTA_SCREENSHOTS` optionally saves screenshots.
+
+## Challenge invite links
+
+The app's challenge invites are `https://productifyapp.org/c/<code>` (Universal
+Links, see `apple-app-site-association`). With the app installed the link opens
+the app. Without it, or when the iPhone opens the link in Safari, GitHub Pages
+serves `404.html`, which shows a challenge invite for every `/c/` address and the
+usual 404 text everywhere else. The page cannot read the challenge, so it only
+says how to join: get the app, then tap the link again or enter the 6-character
+code. GitHub Pages still answers these addresses with status 404.
+
+The code is private. `404.html` and `_includes/scripts.html` report every invite
+to Analytics as `/c/` (page title "Challenge invite") and tag its App Store
+button `ct=invite-c`. Preview on a local build at `/c/test`.
